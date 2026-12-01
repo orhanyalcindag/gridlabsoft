@@ -25,70 +25,109 @@ async function main() {
 
   const references = [
     {
-      title: "NovaFinans Kurumsal Portal",
-      slug: "novafinans-kurumsal-portal",
+      title: "Aygün Oto Elektronik 2",
+      slug: "aygun-oto-elektronik-2",
       category: "Kurumsal Web",
-      clientName: "NovaFinans A.Ş.",
+      clientName: "Aygün Oto Elektronik 2",
       shortDesc:
-        "Finansal danışmanlık ve yatırımcı ilişkileri için 100 Lighthouse skorlu çok dilli kurumsal web platformu.",
+        "Lüleburgaz'da araç beyin (ECU) tamiri, arıza tespit ve oto elektrik hizmetleri sunan modern kurumsal web sitesi.",
       fullDesc:
-        "NovaFinans A.Ş. için geliştirilen yeni nesil kurumsal web platformu; yatırımcı raporları, canlı piyasa özetleri ve çok dilli içerik yönetimi altyapısıyla yüksek erişilebilirlik ve güvenlik standartlarında tasarlandı.\n\nStatik önbellekleme (ISR) ve edge dağıtım katmanı sayesinde global ziyaretçilere 35ms altında ilk yanıt süresi (TTFB) sunar.",
-      techStack: "Next.js, TypeScript, Tailwind CSS, Prisma, PostgreSQL",
-      imageUrl: "/showcase/novafinans.svg",
-      liveUrl: "https://gridlabsoft.com",
+        "Aygün Oto Elektronik 2 için geliştirilen yüksek hızlı kurumsal web platformu; araç beyin (ECU) tamiri, diagnostik arıza tespiti ve oto elektrik çözümlerini net bir hizmet mimarisiyle sunar.\n\nMobil öncelikli tasarım, tek tıkla arama/WhatsApp bağlantıları ve yerel arama motoru optimizasyonu (SEO) ile servis taleplerini doğrudan artırmak üzere kurgulandı.",
+      techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Yerel SEO",
+      imageUrl: "/showcase/aygun-oto.svg",
+      liveUrl: "https://aygunotoelektronik2.vercel.app/",
       featured: true,
       order: 1,
       published: true,
     },
     {
-      title: "PulseOps Bulut İzleme Platformu",
-      slug: "pulseops-bulut-izleme-platformu",
-      category: "SaaS",
-      clientName: "PulseOps Teknoloji",
+      title: "Trakyacomputing BT Çözümleri",
+      slug: "trakyacomputing",
+      category: "Web Uygulaması",
+      clientName: "Trakyacomputing",
       shortDesc:
-        "Mikroservislerin gerçek zamanlı gecikme, hata oranı ve kaynak kullanımını takip eden çok kiracılı SaaS ürünü.",
+        "Özel yazılım geliştirme, IP kamera & güvenlik altyapıları, donanım ve 3D saha çözümlerini birleştiren teknoloji ajansı platformu.",
       fullDesc:
-        "PulseOps, dağıtık bulut altyapılarını tek bir karanlık mod kontrol panelinden gözlemlemeyi sağlayan B2B SaaS platformudur.\n\nWebSocket tabanlı canlı telemetri akışı, rol bazlı erişim kontrolü (RBAC), özel uyarı kuralları ve faturalandırma entegrasyonu GridLab mühendislik ekibi tarafından uçtan uca geliştirildi.",
-      techStack: "Next.js, React, TypeScript, Node.js, Redis, WebSockets",
-      imageUrl: "/showcase/pulseops.svg",
-      liveUrl: "https://gridlabsoft.com",
+        "Trakya'nın bütünleşik teknoloji ve yazılım çözüm ortağı Trakyacomputing için hazırlanan dijital platform; kurumsal BT danışmanlığı, özel yazılım, ağ güvenliği ve 3D saha projelerini vitrine taşır.\n\nModüler hizmet sayfaları, yüksek Lighthouse performans skorları ve karanlık/modern teknoloji estetiği ile kurumsal müşterilere güven veren bir deneyim sunar.",
+      techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Edge SSR",
+      imageUrl: "/showcase/trakyacomputing.svg",
+      liveUrl: "https://trakyacomputing.vercel.app/",
       featured: true,
       order: 2,
       published: true,
     },
     {
-      title: "Veloce Lojistik Filo Yönetimi",
-      slug: "veloce-lojistik-filo-yonetimi",
+      title: "Tatlıpınar Gayrimenkul",
+      slug: "tatlipinar-gayrimenkul",
       category: "Web Uygulaması",
-      clientName: "Veloce Lojistik Ltd.",
+      clientName: "Tatlıpınar Gayrimenkul (Yetki No: 3900628)",
       shortDesc:
-        "500+ aracın rota optimizasyonu, teslimat doğrulama ve canlı harita takibini yöneten operasyon uygulaması.",
+        "Lüleburgaz ve Trakya genelinde konut, arsa, tarla ve ticari gayrimenkul portföyünü yöneten EİDS onaylı emlak platformu.",
       fullDesc:
-        "Veloce Lojistik için tasarlanan web tabanlı filo ve sevkiyat yönetim portalı; sürücü görev atamalarını, yakıt verimliliği analizlerini ve müşteri bildirim otomasyonlarını tek ekranda birleştirir.\n\nÖzel API katmanı sayesinde ERP ve muhasebe sistemleriyle çift yönlü senkronizasyon sağlar.",
-      techStack: "TypeScript, Next.js, Tailwind CSS, REST API, SQLite/PostgreSQL",
-      imageUrl: "/showcase/veloce.svg",
-      liveUrl: "https://gridlabsoft.com",
-      featured: false,
+        "T.C. Ticaret Bakanlığı EİDS onaylı yetkili emlak ofisi Tatlıpınar Gayrimenkul için geliştirilen portföy ve kurumsal vitrin uygulaması; konut, arsa, tarla ve ticari ilanların hızlı incelenmesini sağlar.\n\nGüven odaklı kurumsal kimlik, kategori bazlı portföy sunumu ve doğrudan danışman iletişim akışlarıyla dönüşüm oranlarını maksimize eder.",
+      techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, EİDS Uyumlu",
+      imageUrl: "/showcase/tatlipinar.svg",
+      liveUrl: "https://tatlipinargayrimenkul.vercel.app/",
+      featured: true,
       order: 3,
       published: true,
     },
     {
-      title: "Kroma Design Studio Mağaza",
-      slug: "kroma-design-studio-magaza",
+      title: "Yakşi Çiftlik",
+      slug: "yaksi-ciftlik",
       category: "E-Ticaret",
-      clientName: "Kroma Studio",
+      clientName: "Yakşi Çiftlik — Demirköy Balaban",
       shortDesc:
-        "Yüksek çözünürlüklü ürün vitrini, anlık stok kontrolü ve tek sayfa ödeme akışına sahip headless e-ticaret deneyimi.",
+        "Doğal köy yumurtası, ördek/beç yumurtası, canlı kanatlı ve kuluçka hizmetleri için ürün vitrini ve sipariş platformu.",
       fullDesc:
-        "Minimalist endüstriyel tasarım ürünleri üreten Kroma Studio için geliştirilen headless e-ticaret mimarisi, geleneksel şablonlara kıyasla dönüşüm oranlarında %42 artış sağladı.\n\nOptimize edilmiş görsel dağıtımı, akıllı sepet kuralları ve güvenli ödeme entegrasyonu ile mobil cihazlarda akıcı bir alışveriş deneyimi sunar.",
-      techStack: "Next.js App Router, TypeScript, Prisma, Tailwind CSS, Stripe",
-      imageUrl: "/showcase/kroma.svg",
-      liveUrl: "https://gridlabsoft.com",
-      featured: true,
+        "Kırklareli Demirköy Balaban Köyü'nde doğal üretim yapan Yakşi Çiftlik için tasarlanan dijital vitrin ve sipariş deneyimi; taze köy yumurtası, özel kanatlı türleri ve kuluçka hizmetlerini kullanıcı dostu bir yapıyla sunar.\n\nHızlı sayfa geçişleri, ürün kategorizasyonu ve doğrudan sipariş kanallarıyla üretici ile tüketiciyi aracısız buluşturur.",
+      techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Responsive UI",
+      imageUrl: "/showcase/yaksiciftlik.svg",
+      liveUrl: "https://yaksiciftlik.vercel.app/",
+      featured: false,
       order: 4,
       published: true,
     },
+    {
+      title: "Simay Yorulmaz Health & Beauty",
+      slug: "simay-yorulmaz-health-beauty",
+      category: "Kurumsal Web",
+      clientName: "Simay Yorulmaz Beauty Studio",
+      shortDesc:
+        "Hydrafacial cilt bakımı, buz başlıklı lazer epilasyon ve özel estetik bakım protokolleri sunan güzellik merkezi web sitesi.",
+      fullDesc:
+        "Kırklareli Demirköy'de hizmet veren Simay Yorulmaz Health & Beauty için oluşturulan zarif ve yüksek hızlı kurumsal web sitesi; cilt bakımı, lazer epilasyon, jel protez tırnak ve ipek kirpik uygulamalarını detaylı şekilde tanıtır.\n\nEstetik tipografi, hizmet protokol kartları ve hızlı randevu yönlendirmesi ile modern bir dijital deneyim sunar.",
+      techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, UI/UX",
+      imageUrl: "/showcase/simayyorulmaz.svg",
+      liveUrl: "https://sy-umber.vercel.app/",
+      featured: false,
+      order: 5,
+      published: true,
+    },
+    {
+      title: "Meriç Koleji — Meriç Eğitim Kurumları",
+      slug: "meric-koleji",
+      category: "Kurumsal Web",
+      clientName: "Meriç Eğitim Kurumları",
+      shortDesc:
+        "Edirne, Kırklareli ve Tekirdağ kampüsleriyle Anaokulu, İlkokul, Ortaokul (LGS) ve Anadolu Lisesi (YKS) eğitim portalı.",
+      fullDesc:
+        "Trakya genelinde üç ilde faaliyet gösteren Meriç Eğitim Kurumları için geliştirilen kapsamlı kurumsal eğitim portalı; Anaokulu, İlkokul (OKULİSTİK), Ortaokul ve Anadolu Lisesi kademelerini tek çatı altında sunar.\n\nKampüs bilgileri, akademik programlar, duyuru akışı ve veli kayıt/iletişim süreçleri yüksek performanslı Next.js altyapısıyla hayata geçirildi.",
+      techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Kurumsal Portal",
+      imageUrl: "/showcase/merickoleji.svg",
+      liveUrl: "https://merickoleji.vercel.app/",
+      featured: true,
+      order: 6,
+      published: true,
+    },
   ];
+
+  // Eski referansları temizle ve yenilerini ekle/güncelle
+  await prisma.reference.deleteMany({
+    where: {
+      slug: { notIn: references.map((r) => r.slug) },
+    },
+  });
 
   for (const ref of references) {
     await prisma.reference.upsert({
