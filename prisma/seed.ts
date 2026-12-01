@@ -10,18 +10,18 @@ async function main() {
 
   const passwordHash = await bcrypt.hash(adminPassword, 12);
 
-  await prisma.adminUser.upsert({
+  const existingAdmin = await prisma.adminUser.findUnique({
     where: { email: adminEmail },
-    update: {
-      passwordHash,
-      name: "GridLab Admin",
-    },
-    create: {
-      email: adminEmail,
-      passwordHash,
-      name: "GridLab Admin",
-    },
   });
+  if (!existingAdmin) {
+    await prisma.adminUser.create({
+      data: {
+        email: adminEmail,
+        passwordHash,
+        name: "GridLab Admin",
+      },
+    });
+  }
 
   const references = [
     {
@@ -122,19 +122,9 @@ async function main() {
     },
   ];
 
-  // Eski referansları temizle ve yenilerini ekle/güncelle
-  await prisma.reference.deleteMany({
-    where: {
-      slug: { notIn: references.map((r) => r.slug) },
-    },
-  });
-
-  for (const ref of references) {
-    await prisma.reference.upsert({
-      where: { slug: ref.slug },
-      update: ref,
-      create: ref,
-    });
+  const existingRefs = await prisma.reference.count();
+  if (existingRefs === 0) {
+    await prisma.reference.createMany({ data: references });
   }
 
   const newsItems = [
@@ -211,12 +201,9 @@ Tüm aktif bakım anlaşmalı müşterilerimizin panelleri otomatik olarak günc
     },
   ];
 
-  for (const item of newsItems) {
-    await prisma.news.upsert({
-      where: { slug: item.slug },
-      update: item,
-      create: item,
-    });
+  const existingNews = await prisma.news.count();
+  if (existingNews === 0) {
+    await prisma.news.createMany({ data: newsItems });
   }
 
   const existingAnnouncements = await prisma.announcement.count();

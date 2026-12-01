@@ -1,13 +1,12 @@
 // GridLab Software — Veritabanı Şeması
-// Production'da PostgreSQL'e geçmek için `provider = "sqlite"` satırını
-// `provider = "postgresql"` olarak değiştirip DATABASE_URL'i güncellemeniz yeterlidir.
+// Yerel SQLite için `provider = "sqlite"` ve DATABASE_URL="file:./dev.db" kullanabilirsiniz.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
