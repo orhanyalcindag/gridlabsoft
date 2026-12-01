@@ -10,19 +10,28 @@ export async function PublicShell({
   children: React.ReactNode;
 }) {
   const now = new Date();
-  const bannerAnnouncement = await prisma.announcement.findFirst({
-    where: {
-      published: true,
-      showBanner: true,
-      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-    },
-    orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
-    select: {
-      id: true,
-      title: true,
-      type: true,
-    },
-  });
+  let bannerAnnouncement: { id: string; title: string; type: string } | null =
+    null;
+
+  try {
+    if (process.env.DATABASE_URL) {
+      bannerAnnouncement = await prisma.announcement.findFirst({
+        where: {
+          published: true,
+          showBanner: true,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+        },
+        orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
+        select: {
+          id: true,
+          title: true,
+          type: true,
+        },
+      });
+    }
+  } catch {
+    bannerAnnouncement = null;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0b1120] bg-tech-grid relative">
