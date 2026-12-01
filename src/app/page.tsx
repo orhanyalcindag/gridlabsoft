@@ -120,25 +120,33 @@ const PROCESS_STEPS = [
 export default async function HomePage() {
   const now = new Date();
 
-  const [references, latestNews, announcements] = await Promise.all([
-    prisma.reference.findMany({
-      where: { published: true },
-      orderBy: [{ order: "asc" }, { featured: "desc" }, { createdAt: "desc" }],
-    }),
-    prisma.news.findMany({
-      where: { published: true },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-      take: 3,
-    }),
-    prisma.announcement.findMany({
-      where: {
-        published: true,
-        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-      },
-      orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
-      take: 4,
-    }),
-  ]);
+  let references: Awaited<ReturnType<typeof prisma.reference.findMany>> = [];
+  let latestNews: Awaited<ReturnType<typeof prisma.news.findMany>> = [];
+  let announcements: Awaited<ReturnType<typeof prisma.announcement.findMany>> = [];
+
+  try {
+    [references, latestNews, announcements] = await Promise.all([
+      prisma.reference.findMany({
+        where: { published: true },
+        orderBy: [{ order: "asc" }, { featured: "desc" }, { createdAt: "desc" }],
+      }),
+      prisma.news.findMany({
+        where: { published: true },
+        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+        take: 3,
+      }),
+      prisma.announcement.findMany({
+        where: {
+          published: true,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+        },
+        orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
+        take: 4,
+      }),
+    ]);
+  } catch (err) {
+    console.error("HomePage DB query error:", err);
+  }
 
   return (
     <PublicShell>

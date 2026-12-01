@@ -1,5 +1,5 @@
 import React from "react";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -14,7 +14,7 @@ export async function PublicShell({
     null;
 
   try {
-    if (process.env.DATABASE_URL) {
+    if (resolveDatasourceUrl()) {
       bannerAnnouncement = await prisma.announcement.findFirst({
         where: {
           published: true,

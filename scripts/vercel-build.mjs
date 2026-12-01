@@ -1,17 +1,38 @@
 import { execSync } from "node:child_process";
 
-function run(cmd) {
-  console.log(`> ${cmd}`);
-  execSync(cmd, { stdio: "inherit" });
+function resolveDbUrl() {
+  const dbUrl = process.env.DATABASE_URL;
+  const pgUrl =
+    process.env.POSTGRES_URL ||
+    process.env.POSTGRES_PRISMA_URL ||
+    process.env.POSTGRES_URL_NON_POOLING;
+
+  if (dbUrl && !dbUrl.startsWith("prisma+postgres://")) {
+    return dbUrl;
+  }
+  return pgUrl || dbUrl || process.env.PRISMA_DATABASE_URL || "";
 }
 
-run("npx prisma generate");
+function run(cmd, extraEnv = {}) {
+  console.log(`> ${cmd}`);
+  execSync(cmd, {
+    stdio: "inherit",
+    env: { ...process.env, ...extraEnv },
+  });
+}
 
-const dbUrl = process.env.DATABASE_URL || "";
-if (/^(postgres|postgresql|prisma\+postgres):\/\//i.test(dbUrl)) {
+const resolvedDbUrl = resolveDbUrl();
+console.log(
+  "Build DB URL detected:",
+  resolvedDbUrl ? resolvedDbUrl.split("://")[0] + "://..." : "NONE"
+);
+
+run("npx prisma generate", resolvedDbUrl ? { DATABASE_URL: resolvedDbUrl } : {});
+
+if (/^(postgres|postgresql|prisma\+postgres):\/\//i.test(resolvedDbUrl)) {
   try {
-    run("npx prisma db push --skip-generate");
-    run("npx prisma db seed");
+    run("npx prisma db push --skip-generate", { DATABASE_URL: resolvedDbUrl });
+    run("npx prisma db seed", { DATABASE_URL: resolvedDbUrl });
   } catch (err) {
     console.warn(
       "Uyarı: Build sırasında db push/seed tamamlanamadı, next build devam ediyor:",

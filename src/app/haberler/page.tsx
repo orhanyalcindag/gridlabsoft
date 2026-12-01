@@ -12,19 +12,33 @@ export const metadata: Metadata = {
 };
 
 export default async function NewsListPage() {
-  const news = await prisma.news.findMany({
-    where: { published: true },
-    orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-    select: {
-      id: true,
-      title: true,
-      slug: true,
-      category: true,
-      summary: true,
-      coverImage: true,
-      publishedAt: true,
-    },
-  });
+  let news: {
+    id: string;
+    title: string;
+    slug: string;
+    category: string;
+    summary: string;
+    coverImage: string | null;
+    publishedAt: Date;
+  }[] = [];
+
+  try {
+    news = await prisma.news.findMany({
+      where: { published: true },
+      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        category: true,
+        summary: true,
+        coverImage: true,
+        publishedAt: true,
+      },
+    });
+  } catch (err) {
+    console.error("NewsListPage DB query error:", err);
+  }
 
   return (
     <PublicShell>

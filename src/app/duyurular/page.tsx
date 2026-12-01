@@ -14,13 +14,19 @@ export const metadata: Metadata = {
 
 export default async function AnnouncementsPage() {
   const now = new Date();
-  const announcements = await prisma.announcement.findMany({
-    where: {
-      published: true,
-      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-    },
-    orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
-  });
+  let announcements: Awaited<ReturnType<typeof prisma.announcement.findMany>> = [];
+
+  try {
+    announcements = await prisma.announcement.findMany({
+      where: {
+        published: true,
+        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+      },
+      orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
+    });
+  } catch (err) {
+    console.error("AnnouncementsPage DB query error:", err);
+  }
 
   return (
     <PublicShell>
