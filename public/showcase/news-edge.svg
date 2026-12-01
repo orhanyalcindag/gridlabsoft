@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0b1120"/>
+  <defs>
+    <linearGradient id="ne" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00c6ff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#00e676" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#ne)"/>
+  <g opacity="0.2" stroke="#38bdf8">
+    <circle cx="400" cy="225" r="90"/>
+    <circle cx="400" cy="225" r="150"/>
+    <circle cx="400" cy="225" r="210"/>
+  </g>
+  <circle cx="400" cy="225" r="42" fill="#111827" stroke="#00c6ff" stroke-width="3"/>
+  <text x="372" y="232" fill="#00e676" font-family="monospace" font-size="22" font-weight="bold">&lt;/&gt;</text>
+  <circle cx="250" cy="225" r="10" fill="#00c6ff"/>
+  <circle cx="550" cy="225" r="10" fill="#00e676"/>
+  <circle cx="400" cy="75" r="10" fill="#00c6ff"/>
+  <circle cx="400" cy="375" r="10" fill="#00e676"/>
+  <text x="48" y="405" fill="#94a3b8" font-family="monospace" font-size="14">GRIDLAB ENGINEERING // EDGE ARCHITECTURE</text>
+</svg>

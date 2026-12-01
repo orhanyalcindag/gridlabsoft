@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { prisma } from "@/lib/prisma";
+import { PublicShell } from "@/components/PublicShell";
+import { NewsExplorer } from "@/components/NewsExplorer";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Haberler & Teknoloji Blogu",
+  description:
+    "GridLab Software'den güncel teknoloji yazıları, şirket haberleri ve sürüm notları.",
+};
+
+export default async function NewsListPage() {
+  const news = await prisma.news.findMany({
+    where: { published: true },
+    orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      category: true,
+      summary: true,
+      coverImage: true,
+      publishedAt: true,
+    },
+  });
+
+  return (
+    <PublicShell>
+      <section className="py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#00c6ff]">
+              // GridLab Haberler & Blog
+            </span>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Teknoloji Yazıları ve Haberler
+            </h1>
+            <p className="mt-3 text-slate-400">
+              Modern web mimarisi, yazılım mühendisliği pratikleri ve GridLab
+              ekosisteminden son gelişmeler.
+            </p>
+          </div>
+
+          <NewsExplorer
+            news={news.map((n) => ({
+              ...n,
+              publishedAt: n.publishedAt.toISOString(),
+            }))}
+          />
+        </div>
+      </section>
+    </PublicShell>
+  );
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0b1120"/>
+  <defs>
+    <linearGradient id="nr" x1="100" y1="50" x2="700" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00c6ff"/>
+      <stop offset="1" stop-color="#00e676"/>
+    </linearGradient>
+  </defs>
+  <path d="M90 320L240 240L390 270L540 160L700 110" stroke="url(#nr)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="90" cy="320" r="10" fill="#00c6ff"/>
+  <circle cx="240" cy="240" r="10" fill="#00c6ff"/>
+  <circle cx="390" cy="270" r="10" fill="#00d7ba"/>
+  <circle cx="540" cy="160" r="10" fill="#00e676"/>
+  <circle cx="700" cy="110" r="12" fill="#00e676"/>
+  <rect x="48" y="48" width="190" height="32" rx="16" fill="#111827" stroke="#1e293b"/>
+  <text x="68" y="69" fill="#00c6ff" font-family="monospace" font-size="13">2026 YOL HARİTASI</text>
+</svg>

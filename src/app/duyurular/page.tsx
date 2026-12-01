@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import { Megaphone, Pin, Calendar } from "lucide-react";
+import { prisma } from "@/lib/prisma";
+import { PublicShell } from "@/components/PublicShell";
+import { formatDateTR, getAnnouncementMeta } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Duyurular",
+  description:
+    "GridLab Software'den güncel duyurular, sistem güncellemeleri ve kampanyalar.",
+};
+
+export default async function AnnouncementsPage() {
+  const now = new Date();
+  const announcements = await prisma.announcement.findMany({
+    where: {
+      published: true,
+      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+    },
+    orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
+  });
+
+  return (
+    <PublicShell>
+      <section className="py-16 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#00e676]">
+              // Resmi Bildirimler
+            </span>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Duyurular & Güncellemeler
+            </h1>
+            <p className="mt-3 text-slate-400">
+              Hizmetlerimiz, altyapı yükseltmelerimiz ve dönemsel
+              kampanyalarımız hakkında tüm aktif duyurular.
+            </p>
+          </div>
+
+          {announcements.length === 0 ? (
+            <div className="rounded-2xl glass-card p-14 text-center">
+              <Megaphone className="h-10 w-10 text-slate-500 mx-auto mb-3" />
+              <p className="text-slate-300 font-medium">
+                Şu anda aktif duyuru bulunmuyor.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {announcements.map((ann) => {
+                const meta = getAnnouncementMeta(ann.type);
+                return (
+                  <article
+                    key={ann.id}
+                    className={`rounded-2xl glass-card p-6 border ${
+                      ann.isPinned ? meta.borderClass : "border-slate-800/90"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${meta.badgeClass}`}
+                        >
+                          <Megaphone className="h-3.5 w-3.5" />
+                          {meta.label}
+                        </span>
+                        {ann.isPinned && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#00e676]/15 text-[#00e676] border border-[#00e676]/30">
+                            <Pin className="h-3 w-3" />
+                            Sabitlenmiş
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {formatDateTR(ann.createdAt)}
+                        </span>
+                        {ann.expiresAt && (
+                          <span className="text-slate-500">
+                            Bitiş: {formatDateTR(ann.expiresAt)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <h2 className="text-xl font-bold text-white mb-2">
+                      {ann.title}
+                    </h2>
+                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed whitespace-pre-line">
+                      {ann.content}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+    </PublicShell>
+  );
+}

@@ -1,0 +1,149 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { ArrowLeft, Calendar, Clock } from "lucide-react";
+import { prisma } from "@/lib/prisma";
+import { PublicShell } from "@/components/PublicShell";
+import { SafeImage } from "@/components/SafeImage";
+import { ShareButton } from "@/components/ShareButton";
+import { formatDateTR } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await prisma.news.findUnique({ where: { slug } });
+  if (!article || !article.published) {
+    return { title: "Haber Bulunamadı" };
+  }
+  return {
+    title: article.title,
+    description: article.summary,
+    openGraph: {
+      title: article.title,
+      description: article.summary,
+      images: article.coverImage ? [article.coverImage] : undefined,
+    },
+  };
+}
+
+export default async function NewsDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  const article = await prisma.news.findUnique({
+    where: { slug },
+  });
+
+  if (!article || !article.published) {
+    notFound();
+  }
+
+  const otherNews = await prisma.news.findMany({
+    where: {
+      published: true,
+      NOT: { id: article.id },
+    },
+    orderBy: [{ publishedAt: "desc" }],
+    take: 3,
+  });
+
+  const wordCount = article.content.trim().split(/\s+/).length;
+  const readMinutes = Math.max(1, Math.ceil(wordCount / 180));
+
+  return (
+    <PublicShell>
+      <article className="py-14 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/haberler"
+            className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors mb-8"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Tüm Haberlere Dön
+          </Link>
+
+          <header className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3 text-xs">
+                <span className="px-3 py-1 rounded-lg bg-[#00c6ff]/15 text-[#00c6ff] border border-[#00c6ff]/30 font-medium">
+                  {article.category}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-slate-400 font-mono">
+                  <Calendar className="h-3.5 w-3.5" />
+                  {formatDateTR(article.publishedAt)}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-slate-400 font-mono">
+                  <Clock className="h-3.5 w-3.5" />
+                  {readMinutes} dk okuma
+                </span>
+              </div>
+              <ShareButton title={article.title} />
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white tracking-tight leading-tight">
+              {article.title}
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              {article.summary}
+            </p>
+          </header>
+
+          {article.coverImage && (
+            <div className="mt-8 rounded-2xl overflow-hidden border border-slate-800 h-64 sm:h-96">
+              <SafeImage
+                src={article.coverImage}
+                alt={article.title}
+                fallbackLabel={article.title}
+                className="h-full w-full"
+              />
+            </div>
+          )}
+
+          <div className="mt-10 rounded-2xl glass-card p-6 sm:p-10 markdown-body">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {article.content}
+            </ReactMarkdown>
+          </div>
+
+          {otherNews.length > 0 && (
+            <section className="mt-16 pt-12 border-t border-slate-800/80">
+              <h2 className="text-xl font-bold text-white mb-6">
+                Diğer Haberler
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                {otherNews.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/haberler/${item.slug}`}
+                    className="group rounded-2xl glass-card p-4 hover:border-[#00c6ff]/50 transition-all"
+                  >
+                    <span className="text-[11px] font-mono text-[#00c6ff]">
+                      {item.category}
+                    </span>
+                    <h3 className="mt-1.5 text-sm font-bold text-white group-hover:text-[#00c6ff] transition-colors line-clamp-2">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-xs text-slate-400 font-mono">
+                      {formatDateTR(item.publishedAt)}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      </article>
+    </PublicShell>
+  );
+}
