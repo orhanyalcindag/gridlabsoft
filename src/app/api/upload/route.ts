@@ -81,6 +81,16 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("Upload error:", error);
+    const errCode = (error as { code?: string })?.code;
+    if (errCode === "EROFS" || errCode === "EACCES") {
+      return NextResponse.json(
+        {
+          error:
+            "Sunucusuz ortamda yerel diske dosya yazma kısıtlıdır; lütfen harici görsel URL'si girin.",
+        },
+        { status: 400 }
+      );
+    }
     return NextResponse.json(
       { error: "Görsel yüklenirken bir hata oluştu." },
       { status: 500 }

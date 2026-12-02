@@ -34,7 +34,7 @@ async function main() {
       fullDesc:
         "Aygün Oto Elektronik 2 için geliştirilen yüksek hızlı kurumsal web platformu; araç beyin (ECU) tamiri, diagnostik arıza tespiti ve oto elektrik çözümlerini net bir hizmet mimarisiyle sunar.\n\nMobil öncelikli tasarım, tek tıkla arama/WhatsApp bağlantıları ve yerel arama motoru optimizasyonu (SEO) ile servis taleplerini doğrudan artırmak üzere kurgulandı.",
       techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Yerel SEO",
-      imageUrl: "/showcase/aygun-oto.svg",
+      imageUrl: "/showcase/aygun-oto.png",
       liveUrl: "https://aygunotoelektronik2.vercel.app/",
       featured: true,
       order: 1,
@@ -50,7 +50,7 @@ async function main() {
       fullDesc:
         "Trakya'nın bütünleşik teknoloji ve yazılım çözüm ortağı Trakyacomputing için hazırlanan dijital platform; kurumsal BT danışmanlığı, özel yazılım, ağ güvenliği ve 3D saha projelerini vitrine taşır.\n\nModüler hizmet sayfaları, yüksek Lighthouse performans skorları ve karanlık/modern teknoloji estetiği ile kurumsal müşterilere güven veren bir deneyim sunar.",
       techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Edge SSR",
-      imageUrl: "/showcase/trakyacomputing.svg",
+      imageUrl: "/showcase/trakyacomputing.png",
       liveUrl: "https://trakyacomputing.vercel.app/",
       featured: true,
       order: 2,
@@ -66,7 +66,7 @@ async function main() {
       fullDesc:
         "T.C. Ticaret Bakanlığı EİDS onaylı yetkili emlak ofisi Tatlıpınar Gayrimenkul için geliştirilen portföy ve kurumsal vitrin uygulaması; konut, arsa, tarla ve ticari ilanların hızlı incelenmesini sağlar.\n\nGüven odaklı kurumsal kimlik, kategori bazlı portföy sunumu ve doğrudan danışman iletişim akışlarıyla dönüşüm oranlarını maksimize eder.",
       techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, EİDS Uyumlu",
-      imageUrl: "/showcase/tatlipinar.svg",
+      imageUrl: "/showcase/tatlipinar.png",
       liveUrl: "https://tatlipinargayrimenkul.vercel.app/",
       featured: true,
       order: 3,
@@ -82,7 +82,7 @@ async function main() {
       fullDesc:
         "Kırklareli Demirköy Balaban Köyü'nde doğal üretim yapan Yakşi Çiftlik için tasarlanan dijital vitrin ve sipariş deneyimi; taze köy yumurtası, özel kanatlı türleri ve kuluçka hizmetlerini kullanıcı dostu bir yapıyla sunar.\n\nHızlı sayfa geçişleri, ürün kategorizasyonu ve doğrudan sipariş kanallarıyla üretici ile tüketiciyi aracısız buluşturur.",
       techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Responsive UI",
-      imageUrl: "/showcase/yaksiciftlik.svg",
+      imageUrl: "/showcase/yaksiciftlik.png",
       liveUrl: "https://yaksiciftlik.vercel.app/",
       featured: false,
       order: 4,
@@ -98,7 +98,7 @@ async function main() {
       fullDesc:
         "Kırklareli Demirköy'de hizmet veren Simay Yorulmaz Health & Beauty için oluşturulan zarif ve yüksek hızlı kurumsal web sitesi; cilt bakımı, lazer epilasyon, jel protez tırnak ve ipek kirpik uygulamalarını detaylı şekilde tanıtır.\n\nEstetik tipografi, hizmet protokol kartları ve hızlı randevu yönlendirmesi ile modern bir dijital deneyim sunar.",
       techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, UI/UX",
-      imageUrl: "/showcase/simayyorulmaz.svg",
+      imageUrl: "/showcase/simayyorulmaz.png",
       liveUrl: "https://sy-umber.vercel.app/",
       featured: false,
       order: 5,
@@ -114,7 +114,7 @@ async function main() {
       fullDesc:
         "Trakya genelinde üç ilde faaliyet gösteren Meriç Eğitim Kurumları için geliştirilen kapsamlı kurumsal eğitim portalı; Anaokulu, İlkokul (OKULİSTİK), Ortaokul ve Anadolu Lisesi kademelerini tek çatı altında sunar.\n\nKampüs bilgileri, akademik programlar, duyuru akışı ve veli kayıt/iletişim süreçleri yüksek performanslı Next.js altyapısıyla hayata geçirildi.",
       techStack: "Next.js, TypeScript, Tailwind CSS, Vercel, Kurumsal Portal",
-      imageUrl: "/showcase/merickoleji.svg",
+      imageUrl: "/showcase/merickoleji.png",
       liveUrl: "https://merickoleji.vercel.app/",
       featured: true,
       order: 6,
@@ -125,6 +125,15 @@ async function main() {
   const existingRefs = await prisma.reference.count();
   if (existingRefs === 0) {
     await prisma.reference.createMany({ data: references });
+  } else {
+    // Eski .svg önizleme yollarını yeni gerçek ekran görüntüsü .png yollarına güncelle
+    for (const ref of references) {
+      const oldSvg = ref.imageUrl.replace(/\.png$/, ".svg");
+      await prisma.reference.updateMany({
+        where: { slug: ref.slug, imageUrl: oldSvg },
+        data: { imageUrl: ref.imageUrl },
+      });
+    }
   }
 
   const newsItems = [

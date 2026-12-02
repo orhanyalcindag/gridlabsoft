@@ -26,14 +26,6 @@ export interface ReferenceItem {
   featured: boolean;
 }
 
-const DEFAULT_CATEGORIES = [
-  "Tümü",
-  "Kurumsal Web",
-  "Web Uygulaması",
-  "E-Ticaret",
-  "SaaS",
-];
-
 export function ReferenceShowcase({
   references,
 }: {
@@ -43,10 +35,8 @@ export function ReferenceShowcase({
   const [activeRef, setActiveRef] = useState<ReferenceItem | null>(null);
 
   const categories = useMemo(() => {
-    const extra = references
-      .map((r) => r.category)
-      .filter((c) => !DEFAULT_CATEGORIES.includes(c));
-    return [...DEFAULT_CATEGORIES, ...Array.from(new Set(extra))];
+    const present = Array.from(new Set(references.map((r) => r.category)));
+    return ["Tümü", ...present];
   }, [references]);
 
   const filtered = useMemo(() => {
@@ -112,29 +102,32 @@ export function ReferenceShowcase({
                 }}
                 className="group cursor-pointer rounded-2xl glass-card glass-card-hover overflow-hidden flex flex-col"
               >
-                <div className="relative h-60 w-full overflow-hidden border-b border-slate-800/80 bg-[#070c18]">
+                {/* Unobstructed 16:10 Website Screenshot */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-800/80 bg-[#070c18]">
                   <SafeImage
                     src={item.imageUrl}
                     alt={item.title}
                     fallbackLabel={item.title}
-                    className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/90 via-[#0b1120]/15 to-transparent" />
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-lg text-xs font-medium bg-[#0b1120]/90 text-[#00c6ff] border border-[#00c6ff]/35 backdrop-blur-md">
-                      {item.category}
-                    </span>
-                    {item.featured && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#00e676]/15 text-[#00e676] border border-[#00e676]/35 backdrop-blur-md">
-                        <Sparkles className="h-3 w-3" />
-                        Öne Çıkan
-                      </span>
-                    )}
-                  </div>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0b1120]/70 to-transparent" />
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div>
+                    {/* Category & Featured Badges placed cleanly above title */}
+                    <div className="flex flex-wrap items-center gap-2 mb-3">
+                      <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#00c6ff]/12 text-[#00c6ff] border border-[#00c6ff]/30">
+                        {item.category}
+                      </span>
+                      {item.featured && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#00e676]/12 text-[#00e676] border border-[#00e676]/30">
+                          <Sparkles className="h-3 w-3" />
+                          Öne Çıkan
+                        </span>
+                      )}
+                    </div>
+
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-xl font-bold text-white group-hover:text-[#00c6ff] transition-colors">
                         {item.title}
@@ -175,101 +168,107 @@ export function ReferenceShowcase({
         </div>
       )}
 
-      {/* Detail Modal */}
+      {/* Detail Modal with Sticky Action Footer */}
       {activeRef && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in"
           onClick={() => setActiveRef(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="ref-modal-title"
         >
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-700/80 shadow-2xl"
+            className="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-[#111827] border border-slate-700/80 shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-[2px] w-full bg-gradient-to-r from-[#00c6ff] to-[#00e676]" />
+            <div className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[#00c6ff] to-[#00e676]" />
             <button
               type="button"
               onClick={() => setActiveRef(null)}
-              className="absolute top-4 right-4 z-10 p-2 rounded-xl bg-[#0b1120]/85 text-slate-300 hover:text-white border border-slate-700 transition-colors"
+              className="absolute top-3.5 right-3.5 z-20 p-2 rounded-xl bg-[#0b1120]/90 text-slate-300 hover:text-white border border-slate-700 transition-colors"
               aria-label="Modalı kapat"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative h-64 sm:h-80 w-full border-b border-slate-800 bg-[#070c18]">
-              <SafeImage
-                src={activeRef.imageUrl}
-                alt={activeRef.title}
-                fallbackLabel={activeRef.title}
-                className="h-full w-full"
-              />
-            </div>
+            {/* Scrollable Body */}
+            <div className="flex-1 overflow-y-auto">
+              <div className="relative aspect-[16/10] max-h-64 sm:max-h-72 w-full border-b border-slate-800 bg-[#070c18]">
+                <SafeImage
+                  src={activeRef.imageUrl}
+                  alt={activeRef.title}
+                  fallbackLabel={activeRef.title}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
 
-            <div className="p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-3 py-1 rounded-lg text-xs font-medium bg-[#00c6ff]/15 text-[#00c6ff] border border-[#00c6ff]/30">
-                  {activeRef.category}
-                </span>
-                {activeRef.clientName && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">
-                    <Building2 className="h-3.5 w-3.5 text-[#00e676]" />
-                    {activeRef.clientName}
+              <div className="p-5 sm:p-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="px-3 py-1 rounded-lg text-xs font-medium bg-[#00c6ff]/15 text-[#00c6ff] border border-[#00c6ff]/30">
+                    {activeRef.category}
                   </span>
-                )}
-              </div>
-
-              <div>
-                <h3
-                  id="ref-modal-title"
-                  className="text-2xl sm:text-3xl font-bold text-white"
-                >
-                  {activeRef.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-300">{activeRef.shortDesc}</p>
-              </div>
-
-              <div className="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed whitespace-pre-line border-t border-slate-800 pt-5">
-                {activeRef.fullDesc}
-              </div>
-
-              <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">
-                  Kullanılan Teknolojiler
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {parseTechStack(activeRef.techStack).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0b1120] text-[#00e676] border border-slate-800"
-                    >
-                      {tech}
+                  {activeRef.clientName && (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">
+                      <Building2 className="h-3.5 w-3.5 text-[#00e676]" />
+                      {activeRef.clientName}
                     </span>
-                  ))}
+                  )}
+                </div>
+
+                <div>
+                  <h3
+                    id="ref-modal-title"
+                    className="text-xl sm:text-2xl font-bold text-white"
+                  >
+                    {activeRef.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-300">
+                    {activeRef.shortDesc}
+                  </p>
+                </div>
+
+                <div className="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed whitespace-pre-line border-t border-slate-800 pt-4">
+                  {activeRef.fullDesc}
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">
+                    Kullanılan Teknolojiler
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {parseTechStack(activeRef.techStack).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0b1120] text-[#00e676] border border-slate-800"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setActiveRef(null)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800/70 hover:bg-slate-800 transition-colors"
+            {/* Sticky Action Footer */}
+            <div className="shrink-0 flex flex-wrap items-center justify-end gap-3 px-5 sm:px-7 py-3.5 border-t border-slate-800 bg-[#0d1424]/95">
+              <button
+                type="button"
+                onClick={() => setActiveRef(null)}
+                className="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 transition-colors"
+              >
+                Kapat
+              </button>
+              {activeRef.liveUrl && (
+                <a
+                  href={activeRef.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold text-[#0b1120] bg-gradient-to-r from-[#00c6ff] to-[#00e676] hover:brightness-105 transition-all"
                 >
-                  Kapat
-                </button>
-                {activeRef.liveUrl && (
-                  <a
-                    href={activeRef.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-[#0b1120] bg-gradient-to-r from-[#00c6ff] to-[#00e676] hover:brightness-105 transition-all"
-                  >
-                    Canlı Projeyi İncele
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
+                  Canlı Projeyi İncele
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
         </div>

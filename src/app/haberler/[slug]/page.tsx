@@ -125,12 +125,12 @@ export default async function NewsDetailPage({
           </header>
 
           {article.coverImage && (
-            <div className="mt-8 rounded-2xl overflow-hidden border border-slate-800 h-64 sm:h-96">
+            <div className="mt-8 rounded-2xl overflow-hidden border border-slate-800 aspect-video w-full bg-[#070c18]">
               <SafeImage
                 src={article.coverImage}
                 alt={article.title}
                 fallbackLabel={article.title}
-                className="h-full w-full"
+                className="h-full w-full object-contain"
               />
             </div>
           )}

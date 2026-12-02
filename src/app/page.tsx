@@ -463,7 +463,7 @@ export default async function HomePage() {
                                 {formatDateTR(item.publishedAt)}
                               </span>
                             </div>
-                            <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#00c6ff] transition-colors line-clamp-1">
+                            <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#00c6ff] transition-colors line-clamp-2">
                               {item.title}
                             </h3>
                             <p className="mt-1.5 text-sm text-slate-400 line-clamp-2 leading-relaxed">
@@ -527,7 +527,7 @@ export default async function HomePage() {
                             {ann.isPinned && (
                               <span className="inline-flex items-center gap-1 text-[#00e676]">
                                 <Pin className="h-3 w-3" />
-                                Sabit
+                                Sabitlenmiş
                               </span>
                             )}
                             <span>{formatDateTR(ann.createdAt)}</span>

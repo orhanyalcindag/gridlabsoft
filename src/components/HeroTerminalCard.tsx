@@ -56,44 +56,44 @@ export function HeroTerminalCard() {
             </span>
           </div>
 
-          <div className="inline-flex rounded-xl bg-slate-900/95 p-1 border border-slate-800/90">
+          <div className="inline-flex items-center rounded-xl bg-slate-900/95 p-1 border border-slate-800/90 max-w-full overflow-x-auto">
             <button
               type="button"
               onClick={() => setActiveTab("visual")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all",
+                "inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all",
                 activeTab === "visual"
                   ? "bg-slate-800 text-white shadow-sm border border-slate-700/70"
                   : "text-slate-400 hover:text-slate-200 border border-transparent"
               )}
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+              <Sparkles className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
               Stüdyo
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("code")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all",
+                "inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all",
                 activeTab === "code"
                   ? "bg-slate-800 text-white shadow-sm border border-slate-700/70"
                   : "text-slate-400 hover:text-slate-200 border border-transparent"
               )}
             >
-              <Terminal className="h-3.5 w-3.5 text-[#00c6ff]" />
+              <Terminal className="h-3.5 w-3.5 text-[#00c6ff] shrink-0" />
               Kod Görünümü
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("metrics")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all",
+                "inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all",
                 activeTab === "metrics"
                   ? "bg-slate-800 text-white shadow-sm border border-slate-700/70"
                   : "text-slate-400 hover:text-slate-200 border border-transparent"
               )}
             >
-              <Activity className="h-3.5 w-3.5 text-[#00e676]" />
+              <Activity className="h-3.5 w-3.5 text-[#00e676] shrink-0" />
               Canlı Metrikler
             </button>
           </div>
@@ -242,13 +242,13 @@ export function HeroTerminalCard() {
 
         {activeTab === "visual" && (
           <div className="p-4 bg-[#070c17]/90 space-y-3">
-            <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-[#0b1120] h-64 sm:h-72 flex items-center justify-center">
+            <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-[#060a14] aspect-video flex items-center justify-center">
               <img
                 src="/brand/animasyon.gif"
                 alt="GridLab Software Görsel Stüdyo"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/85 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0b1120]/85 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0b1120]/85 border border-[#00c6ff]/30 text-white font-mono backdrop-blur-md">
                   <Cpu className="h-3.5 w-3.5 text-[#00e676]" />
@@ -270,11 +270,11 @@ export function HeroTerminalCard() {
       {/* Bottom-left Floating Brand Motion Chip */}
       <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl glass-card px-4 py-3 border border-slate-800/80">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="h-10 w-10 rounded-xl overflow-hidden border border-[#00c6ff]/30 bg-[#0b1120] shrink-0">
+          <div className="h-10 w-10 rounded-xl overflow-hidden border border-[#00c6ff]/30 bg-[#0b1120] p-1 shrink-0">
             <img
-              src="/brand/animasyon.gif"
-              alt="GridLab Motion"
-              className="h-full w-full object-cover"
+              src="/brand/icon.webp"
+              alt="GridLab İkon"
+              className="h-full w-full object-contain"
             />
           </div>
           <div className="min-w-0">
