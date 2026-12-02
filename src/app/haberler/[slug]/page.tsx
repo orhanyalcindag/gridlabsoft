@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import { DEFAULT_NEWS } from "@/lib/default-content";
 import { PublicShell } from "@/components/PublicShell";
 import { SafeImage } from "@/components/SafeImage";
 import { ShareButton } from "@/components/ShareButton";
@@ -12,13 +13,25 @@ import { formatDateTR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
+async function findArticleBySlug(slug: string) {
+  if (resolveDatasourceUrl()) {
+    try {
+      const dbArticle = await prisma.news.findUnique({ where: { slug } });
+      if (dbArticle) return dbArticle;
+    } catch {
+      // fallback below
+    }
+  }
+  return DEFAULT_NEWS.find((n) => n.slug === slug) ?? null;
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await prisma.news.findUnique({ where: { slug } });
+  const article = await findArticleBySlug(slug);
   if (!article || !article.published) {
     return { title: "Haber Bulunamadı" };
   }
@@ -40,22 +53,34 @@ export default async function NewsDetailPage({
 }) {
   const { slug } = await params;
 
-  const article = await prisma.news.findUnique({
-    where: { slug },
-  });
+  const article = await findArticleBySlug(slug);
 
   if (!article || !article.published) {
     notFound();
   }
 
-  const otherNews = await prisma.news.findMany({
-    where: {
-      published: true,
-      NOT: { id: article.id },
-    },
-    orderBy: [{ publishedAt: "desc" }],
-    take: 3,
-  });
+  let otherNews: {
+    id: string;
+    title: string;
+    slug: string;
+    category: string;
+    publishedAt: Date;
+  }[] = DEFAULT_NEWS.filter((n) => n.slug !== article.slug).slice(0, 3);
+  if (resolveDatasourceUrl()) {
+    try {
+      const dbOther = await prisma.news.findMany({
+        where: {
+          published: true,
+          NOT: { id: article.id },
+        },
+        orderBy: [{ publishedAt: "desc" }],
+        take: 3,
+      });
+      if (dbOther.length > 0) otherNews = dbOther;
+    } catch {
+      // keep fallback
+    }
+  }
 
   const wordCount = article.content.trim().split(/\s+/).length;
   const readMinutes = Math.max(1, Math.ceil(wordCount / 180));

@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import { DEFAULT_ANNOUNCEMENTS } from "@/lib/default-content";
 import { getServerSession, requireAdminSession } from "@/lib/auth";
 import { announcementSchema } from "@/lib/validations";
 
 export async function GET(request: NextRequest) {
   try {
+    if (!resolveDatasourceUrl()) {
+      return NextResponse.json({ data: DEFAULT_ANNOUNCEMENTS });
+    }
+
     const { searchParams } = new URL(request.url);
     const includeAll = searchParams.get("all") === "true";
 
@@ -25,10 +30,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ data: announcements });
   } catch (error) {
     console.error("GET /api/announcements error:", error);
-    return NextResponse.json(
-      { error: "Duyurular yüklenemedi." },
-      { status: 500 }
-    );
+    return NextResponse.json({ data: DEFAULT_ANNOUNCEMENTS });
   }
 }
 

@@ -1,14 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import { DEFAULT_NEWS } from "@/lib/default-content";
 import { getServerSession, requireAdminSession } from "@/lib/auth";
 import { newsSchema } from "@/lib/validations";
 
 export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const includeAll = searchParams.get("all") === "true";
+  const category = searchParams.get("category");
+  const q = searchParams.get("q")?.trim();
+
+  const filterDefault = () =>
+    DEFAULT_NEWS.filter((n) => {
+      const catOk = !category || category === "Tümü" || n.category === category;
+      const qOk =
+        !q ||
+        n.title.toLowerCase().includes(q.toLowerCase()) ||
+        n.summary.toLowerCase().includes(q.toLowerCase());
+      return catOk && qOk;
+    });
+
   try {
-    const { searchParams } = new URL(request.url);
-    const includeAll = searchParams.get("all") === "true";
-    const category = searchParams.get("category");
-    const q = searchParams.get("q")?.trim();
+    if (!resolveDatasourceUrl()) {
+      return NextResponse.json({ data: filterDefault() });
+    }
 
     const session = includeAll ? await getServerSession() : null;
     const onlyPublished = !(includeAll && session);
@@ -32,10 +47,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ data: news });
   } catch (error) {
     console.error("GET /api/news error:", error);
-    return NextResponse.json(
-      { error: "Haberler yüklenemedi." },
-      { status: 500 }
-    );
+    return NextResponse.json({ data: filterDefault() });
   }
 }
 

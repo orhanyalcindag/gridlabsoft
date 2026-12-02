@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import { DEFAULT_NEWS } from "@/lib/default-content";
 import { PublicShell } from "@/components/PublicShell";
 import { NewsExplorer } from "@/components/NewsExplorer";
 
@@ -20,24 +21,27 @@ export default async function NewsListPage() {
     summary: string;
     coverImage: string | null;
     publishedAt: Date;
-  }[] = [];
+  }[] = DEFAULT_NEWS;
 
-  try {
-    news = await prisma.news.findMany({
-      where: { published: true },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-      select: {
-        id: true,
-        title: true,
-        slug: true,
-        category: true,
-        summary: true,
-        coverImage: true,
-        publishedAt: true,
-      },
-    });
-  } catch (err) {
-    console.error("NewsListPage DB query error:", err);
+  if (resolveDatasourceUrl()) {
+    try {
+      const dbNews = await prisma.news.findMany({
+        where: { published: true },
+        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          category: true,
+          summary: true,
+          coverImage: true,
+          publishedAt: true,
+        },
+      });
+      if (dbNews.length > 0) news = dbNews;
+    } catch (err) {
+      console.error("NewsListPage DB query error:", err);
+    }
   }
 
   return (

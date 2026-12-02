@@ -6,6 +6,9 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const url = resolveDatasourceUrl();
   const scheme = url ? url.split("://")[0] : null;
+  const matchingEnvKeys = Object.keys(process.env).filter((k) =>
+    /db|database|postgres|prisma|jwt/i.test(k)
+  );
 
   try {
     const [refCount, newsCount, annCount] = await Promise.all([
@@ -17,12 +20,7 @@ export async function GET() {
     return NextResponse.json({
       ok: true,
       scheme,
-      envFlags: {
-        DATABASE_URL: Boolean(process.env.DATABASE_URL),
-        POSTGRES_URL: Boolean(process.env.POSTGRES_URL),
-        PRISMA_DATABASE_URL: Boolean(process.env.PRISMA_DATABASE_URL),
-        JWT_SECRET: Boolean(process.env.JWT_SECRET),
-      },
+      matchingEnvKeys,
       counts: {
         references: refCount,
         news: newsCount,
@@ -35,12 +33,7 @@ export async function GET() {
       {
         ok: false,
         scheme,
-        envFlags: {
-          DATABASE_URL: Boolean(process.env.DATABASE_URL),
-          POSTGRES_URL: Boolean(process.env.POSTGRES_URL),
-          PRISMA_DATABASE_URL: Boolean(process.env.PRISMA_DATABASE_URL),
-          JWT_SECRET: Boolean(process.env.JWT_SECRET),
-        },
+        matchingEnvKeys,
         errorCode: e?.code || null,
         errorMessage: e?.message ? e.message.slice(0, 300) : "Unknown error",
       },

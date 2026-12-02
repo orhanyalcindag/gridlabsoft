@@ -1,5 +1,6 @@
 import React from "react";
 import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import { DEFAULT_ANNOUNCEMENTS } from "@/lib/default-content";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -13,8 +14,8 @@ export async function PublicShell({
   let bannerAnnouncement: { id: string; title: string; type: string } | null =
     null;
 
-  try {
-    if (resolveDatasourceUrl()) {
+  if (resolveDatasourceUrl()) {
+    try {
       bannerAnnouncement = await prisma.announcement.findFirst({
         where: {
           published: true,
@@ -28,9 +29,29 @@ export async function PublicShell({
           type: true,
         },
       });
+    } catch {
+      const fallbackBanner = DEFAULT_ANNOUNCEMENTS.find(
+        (a) => a.published && a.showBanner
+      );
+      bannerAnnouncement = fallbackBanner
+        ? {
+            id: fallbackBanner.id,
+            title: fallbackBanner.title,
+            type: fallbackBanner.type,
+          }
+        : null;
     }
-  } catch {
-    bannerAnnouncement = null;
+  } else {
+    const fallbackBanner = DEFAULT_ANNOUNCEMENTS.find(
+      (a) => a.published && a.showBanner
+    );
+    bannerAnnouncement = fallbackBanner
+      ? {
+          id: fallbackBanner.id,
+          title: fallbackBanner.title,
+          type: fallbackBanner.type,
+        }
+      : null;
   }
 
   return (

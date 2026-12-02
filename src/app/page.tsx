@@ -18,7 +18,12 @@ import {
   CheckCircle2,
   Layers,
 } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import {
+  DEFAULT_ANNOUNCEMENTS,
+  DEFAULT_NEWS,
+  DEFAULT_REFERENCES,
+} from "@/lib/default-content";
 import { PublicShell } from "@/components/PublicShell";
 import { HeroTerminalCard } from "@/components/HeroTerminalCard";
 import { ReferenceShowcase } from "@/components/ReferenceShowcase";
@@ -120,32 +125,64 @@ const PROCESS_STEPS = [
 export default async function HomePage() {
   const now = new Date();
 
-  let references: Awaited<ReturnType<typeof prisma.reference.findMany>> = [];
-  let latestNews: Awaited<ReturnType<typeof prisma.news.findMany>> = [];
-  let announcements: Awaited<ReturnType<typeof prisma.announcement.findMany>> = [];
+  let references: {
+    id: string;
+    title: string;
+    slug: string;
+    category: string;
+    clientName: string | null;
+    shortDesc: string;
+    fullDesc: string;
+    techStack: string;
+    imageUrl: string | null;
+    liveUrl: string | null;
+    featured: boolean;
+  }[] = DEFAULT_REFERENCES;
+  let latestNews: {
+    id: string;
+    title: string;
+    slug: string;
+    category: string;
+    summary: string;
+    coverImage: string | null;
+    publishedAt: Date;
+  }[] = DEFAULT_NEWS;
+  let announcements: {
+    id: string;
+    title: string;
+    content: string;
+    type: string;
+    isPinned: boolean;
+    createdAt: Date;
+  }[] = DEFAULT_ANNOUNCEMENTS;
 
-  try {
-    [references, latestNews, announcements] = await Promise.all([
-      prisma.reference.findMany({
-        where: { published: true },
-        orderBy: [{ order: "asc" }, { featured: "desc" }, { createdAt: "desc" }],
-      }),
-      prisma.news.findMany({
-        where: { published: true },
-        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-        take: 3,
-      }),
-      prisma.announcement.findMany({
-        where: {
-          published: true,
-          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-        },
-        orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
-        take: 4,
-      }),
-    ]);
-  } catch (err) {
-    console.error("HomePage DB query error:", err);
+  if (resolveDatasourceUrl()) {
+    try {
+      const [dbRefs, dbNews, dbAnns] = await Promise.all([
+        prisma.reference.findMany({
+          where: { published: true },
+          orderBy: [{ order: "asc" }, { featured: "desc" }, { createdAt: "desc" }],
+        }),
+        prisma.news.findMany({
+          where: { published: true },
+          orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+          take: 3,
+        }),
+        prisma.announcement.findMany({
+          where: {
+            published: true,
+            OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+          },
+          orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
+          take: 4,
+        }),
+      ]);
+      if (dbRefs.length > 0) references = dbRefs;
+      if (dbNews.length > 0) latestNews = dbNews;
+      if (dbAnns.length > 0) announcements = dbAnns;
+    } catch (err) {
+      console.error("HomePage DB query error (using default content):", err);
+    }
   }
 
   return (

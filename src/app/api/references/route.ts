@@ -1,13 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import { DEFAULT_REFERENCES } from "@/lib/default-content";
 import { getServerSession, requireAdminSession } from "@/lib/auth";
 import { referenceSchema } from "@/lib/validations";
 
 export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const includeAll = searchParams.get("all") === "true";
+  const category = searchParams.get("category");
+
   try {
-    const { searchParams } = new URL(request.url);
-    const includeAll = searchParams.get("all") === "true";
-    const category = searchParams.get("category");
+    if (!resolveDatasourceUrl()) {
+      const data =
+        category && category !== "Tümü"
+          ? DEFAULT_REFERENCES.filter((r) => r.category === category)
+          : DEFAULT_REFERENCES;
+      return NextResponse.json({ data });
+    }
 
     const session = includeAll ? await getServerSession() : null;
     const onlyPublished = !(includeAll && session);
@@ -23,10 +32,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ data: references });
   } catch (error) {
     console.error("GET /api/references error:", error);
-    return NextResponse.json(
-      { error: "Referanslar yüklenemedi." },
-      { status: 500 }
-    );
+    const data =
+      category && category !== "Tümü"
+        ? DEFAULT_REFERENCES.filter((r) => r.category === category)
+        : DEFAULT_REFERENCES;
+    return NextResponse.json({ data });
   }
 }
 

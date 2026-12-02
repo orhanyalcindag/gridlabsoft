@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Megaphone, Pin, Calendar } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
+import { DEFAULT_ANNOUNCEMENTS } from "@/lib/default-content";
 import { PublicShell } from "@/components/PublicShell";
 import { formatDateTR, getAnnouncementMeta } from "@/lib/utils";
 
@@ -14,18 +15,29 @@ export const metadata: Metadata = {
 
 export default async function AnnouncementsPage() {
   const now = new Date();
-  let announcements: Awaited<ReturnType<typeof prisma.announcement.findMany>> = [];
+  let announcements: {
+    id: string;
+    title: string;
+    content: string;
+    type: string;
+    isPinned: boolean;
+    expiresAt: Date | null;
+    createdAt: Date;
+  }[] = DEFAULT_ANNOUNCEMENTS;
 
-  try {
-    announcements = await prisma.announcement.findMany({
-      where: {
-        published: true,
-        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-      },
-      orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
-    });
-  } catch (err) {
-    console.error("AnnouncementsPage DB query error:", err);
+  if (resolveDatasourceUrl()) {
+    try {
+      const dbAnns = await prisma.announcement.findMany({
+        where: {
+          published: true,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+        },
+        orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }],
+      });
+      if (dbAnns.length > 0) announcements = dbAnns;
+    } catch (err) {
+      console.error("AnnouncementsPage DB query error:", err);
+    }
   }
 
   return (

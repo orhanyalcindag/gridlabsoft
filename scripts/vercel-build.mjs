@@ -2,15 +2,30 @@ import { execSync } from "node:child_process";
 
 function resolveDbUrl() {
   const dbUrl = process.env.DATABASE_URL;
-  const pgUrl =
-    process.env.POSTGRES_URL ||
-    process.env.POSTGRES_PRISMA_URL ||
-    process.env.POSTGRES_URL_NON_POOLING;
+  const candidates = [
+    process.env.POSTGRES_URL,
+    process.env.POSTGRES_PRISMA_URL,
+    process.env.POSTGRES_URL_NON_POOLING,
+  ];
+
+  for (const [key, val] of Object.entries(process.env)) {
+    if (
+      val &&
+      /^(postgres|postgresql):\/\//i.test(val) &&
+      /_(POSTGRES_URL|POSTGRES_PRISMA_URL|DATABASE_URL)$/i.test(key)
+    ) {
+      candidates.push(val);
+    }
+  }
+
+  const directPg = candidates.find(
+    (v) => v && /^(postgres|postgresql):\/\//i.test(v)
+  );
 
   if (dbUrl && !dbUrl.startsWith("prisma+postgres://")) {
     return dbUrl;
   }
-  return pgUrl || dbUrl || process.env.PRISMA_DATABASE_URL || "";
+  return directPg || dbUrl || process.env.PRISMA_DATABASE_URL || "";
 }
 
 function run(cmd, extraEnv = {}) {
