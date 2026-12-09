@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { SafeImage } from "@/components/SafeImage";
+import type { SiteThemeId } from "@/lib/theme";
 import { cn, parseTechStack } from "@/lib/utils";
 
 export interface ReferenceItem {
@@ -28,9 +29,12 @@ export interface ReferenceItem {
 
 export function ReferenceShowcase({
   references,
+  theme = "cyber-dark",
 }: {
   references: ReferenceItem[];
+  theme?: SiteThemeId;
 }) {
+  const isEditorial = theme === "engineering-craft";
   const [selectedCategory, setSelectedCategory] = useState("Tümü");
   const [activeRef, setActiveRef] = useState<ReferenceItem | null>(null);
 
@@ -64,10 +68,15 @@ export function ReferenceShowcase({
               type="button"
               onClick={() => setSelectedCategory(cat)}
               className={cn(
-                "px-4 py-2 rounded-xl text-sm font-medium border transition-all",
+                "px-4 py-2 text-sm font-medium border transition-all",
+                isEditorial ? "rounded-lg" : "rounded-xl",
                 active
-                  ? "bg-gradient-to-r from-[#00c6ff] to-[#00e676] text-[#0b1120] border-transparent font-semibold shadow-neon-blue"
-                  : "glass-card text-slate-300 hover:border-slate-600 hover:text-white"
+                  ? isEditorial
+                    ? "bg-white text-zinc-950 border-white font-semibold"
+                    : "bg-gradient-to-r from-[#00c6ff] to-[#00e676] text-[#0b1120] border-transparent font-semibold shadow-neon-blue"
+                  : isEditorial
+                    ? "bg-[#121317] border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white"
+                    : "glass-card text-slate-300 hover:border-slate-600 hover:text-white"
               )}
             >
               {cat}
@@ -100,28 +109,49 @@ export function ReferenceShowcase({
                     setActiveRef(item);
                   }
                 }}
-                className="group cursor-pointer rounded-2xl glass-card glass-card-hover overflow-hidden flex flex-col"
+                className={cn(
+                  "group cursor-pointer overflow-hidden flex flex-col transition-all",
+                  isEditorial
+                    ? "rounded-xl bg-[#121317] border border-zinc-800 hover:border-zinc-600"
+                    : "rounded-2xl glass-card glass-card-hover"
+                )}
               >
                 {/* Unobstructed 16:10 Website Screenshot */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-800/80 bg-[#070c18]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-zinc-800/80 bg-[#070c18]">
                   <SafeImage
                     src={item.imageUrl}
                     alt={item.title}
                     fallbackLabel={item.title}
                     className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0b1120]/70 to-transparent" />
+                  {!isEditorial && (
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0b1120]/70 to-transparent" />
+                  )}
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div>
                     {/* Category & Featured Badges placed cleanly above title */}
                     <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#00c6ff]/12 text-[#00c6ff] border border-[#00c6ff]/30">
+                      <span
+                        className={cn(
+                          "px-2.5 py-0.5 rounded-md text-xs font-medium border",
+                          isEditorial
+                            ? "bg-blue-500/10 text-blue-400 border-blue-500/25"
+                            : "bg-[#00c6ff]/12 text-[#00c6ff] border-[#00c6ff]/30"
+                        )}
+                      >
                         {item.category}
                       </span>
                       {item.featured && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#00e676]/12 text-[#00e676] border border-[#00e676]/30">
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium border",
+                            isEditorial
+                              ? "bg-zinc-800 text-zinc-300 border-zinc-700"
+                              : "bg-[#00e676]/12 text-[#00e676] border-[#00e676]/30"
+                          )}
+                        >
                           <Sparkles className="h-3 w-3" />
                           Öne Çıkan
                         </span>
@@ -129,11 +159,32 @@ export function ReferenceShowcase({
                     </div>
 
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-xl font-bold text-white group-hover:text-[#00c6ff] transition-colors">
+                      <h3
+                        className={cn(
+                          "text-xl font-bold text-white transition-colors",
+                          isEditorial
+                            ? "group-hover:text-blue-400"
+                            : "group-hover:text-[#00c6ff]"
+                        )}
+                      >
                         {item.title}
                       </h3>
-                      <span className="h-8 w-8 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-center shrink-0 group-hover:border-[#00e676]/50 transition-colors">
-                        <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-[#00e676] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <span
+                        className={cn(
+                          "h-8 w-8 rounded-lg border flex items-center justify-center shrink-0 transition-colors",
+                          isEditorial
+                            ? "bg-zinc-900 border-zinc-800 group-hover:border-zinc-600"
+                            : "bg-slate-900/90 border-slate-800 group-hover:border-[#00e676]/50"
+                        )}
+                      >
+                        <ArrowUpRight
+                          className={cn(
+                            "h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                            isEditorial
+                              ? "text-zinc-400 group-hover:text-white"
+                              : "text-slate-400 group-hover:text-[#00e676]"
+                          )}
+                        />
                       </span>
                     </div>
                     {item.clientName && (
@@ -178,10 +229,17 @@ export function ReferenceShowcase({
           aria-labelledby="ref-modal-title"
         >
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-[#111827] border border-slate-700/80 shadow-2xl overflow-hidden"
+            className={cn(
+              "relative w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border",
+              isEditorial
+                ? "rounded-xl bg-[#121317] border-zinc-700"
+                : "rounded-2xl bg-[#111827] border-slate-700/80"
+            )}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[#00c6ff] to-[#00e676]" />
+            {!isEditorial && (
+              <div className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[#00c6ff] to-[#00e676]" />
+            )}
             <button
               type="button"
               onClick={() => setActiveRef(null)}
@@ -263,7 +321,12 @@ export function ReferenceShowcase({
                   href={activeRef.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold text-[#0b1120] bg-gradient-to-r from-[#00c6ff] to-[#00e676] hover:brightness-105 transition-all"
+                  className={cn(
+                    "inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold transition-all",
+                    isEditorial
+                      ? "rounded-lg bg-white text-zinc-950 hover:bg-zinc-200"
+                      : "rounded-xl text-[#0b1120] bg-gradient-to-r from-[#00c6ff] to-[#00e676] hover:brightness-105"
+                  )}
                 >
                   Canlı Projeyi İncele
                   <ExternalLink className="h-4 w-4" />

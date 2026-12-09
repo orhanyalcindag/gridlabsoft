@@ -1,15 +1,24 @@
 import React from "react";
+import Link from "next/link";
 import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
 import { DEFAULT_ANNOUNCEMENTS } from "@/lib/default-content";
+import { getActiveTheme, type SiteThemeId } from "@/lib/theme";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export async function PublicShell({
   children,
+  themeOverride,
+  isPreview = false,
 }: {
   children: React.ReactNode;
+  themeOverride?: SiteThemeId;
+  isPreview?: boolean;
 }) {
+  const theme = themeOverride ?? (await getActiveTheme());
+  const isEditorial = theme === "engineering-craft";
+
   const now = new Date();
   let bannerAnnouncement: { id: string; title: string; type: string } | null =
     null;
@@ -55,11 +64,30 @@ export async function PublicShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b1120] bg-tech-grid relative">
-      <AnnouncementBanner announcement={bannerAnnouncement} />
-      <Navbar />
+    <div
+      className={
+        isEditorial
+          ? "min-h-screen flex flex-col bg-[#09090b] text-zinc-200 relative"
+          : "min-h-screen flex flex-col bg-[#0b1120] bg-tech-grid relative"
+      }
+    >
+      {isPreview && (
+        <div className="bg-blue-600 text-white text-xs py-1.5 px-4 text-center flex items-center justify-center gap-3 z-50">
+          <span>
+            Önizleme Modu: <strong>{theme === "engineering-craft" ? "Tema 2 (Kurumsal Mühendislik)" : "Tema 1 (Koyu Teknoloji)"}</strong>
+          </span>
+          <Link
+            href="/admin/themes"
+            className="underline font-semibold hover:text-blue-100"
+          >
+            Yönetim Paneline Dön
+          </Link>
+        </div>
+      )}
+      <AnnouncementBanner announcement={bannerAnnouncement} theme={theme} />
+      <Navbar theme={theme} isPreview={isPreview} />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer theme={theme} />
     </div>
   );
 }

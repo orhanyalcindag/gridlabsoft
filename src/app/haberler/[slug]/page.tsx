@@ -6,10 +6,11 @@ import remarkGfm from "remark-gfm";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
 import { DEFAULT_NEWS } from "@/lib/default-content";
+import { getActiveTheme, resolvePreviewTheme } from "@/lib/theme";
 import { PublicShell } from "@/components/PublicShell";
 import { SafeImage } from "@/components/SafeImage";
 import { ShareButton } from "@/components/ShareButton";
-import { formatDateTR } from "@/lib/utils";
+import { cn, formatDateTR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -48,10 +49,16 @@ export async function generateMetadata({
 
 export default async function NewsDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ previewTheme?: string }>;
 }) {
-  const { slug } = await params;
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
+  const activeTheme = await getActiveTheme();
+  const theme = resolvePreviewTheme(query?.previewTheme, activeTheme);
+  const isPreview = Boolean(query?.previewTheme && query.previewTheme === theme);
+  const isEditorial = theme === "engineering-craft";
 
   const article = await findArticleBySlug(slug);
 
@@ -86,12 +93,12 @@ export default async function NewsDetailPage({
   const readMinutes = Math.max(1, Math.ceil(wordCount / 180));
 
   return (
-    <PublicShell>
+    <PublicShell themeOverride={theme} isPreview={isPreview}>
       <article className="py-14 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
-            href="/haberler"
-            className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors mb-8"
+            href={`/haberler${isPreview ? `?previewTheme=${theme}` : ""}`}
+            className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
             Tüm Haberlere Dön
@@ -100,7 +107,14 @@ export default async function NewsDetailPage({
           <header className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3 text-xs">
-                <span className="px-3 py-1 rounded-lg bg-[#00c6ff]/15 text-[#00c6ff] border border-[#00c6ff]/30 font-medium">
+                <span
+                  className={cn(
+                    "px-3 py-1 rounded-lg border font-medium",
+                    isEditorial
+                      ? "bg-blue-500/10 text-blue-400 border-blue-500/25"
+                      : "bg-[#00c6ff]/15 text-[#00c6ff] border-[#00c6ff]/30"
+                  )}
+                >
                   {article.category}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-slate-400 font-mono">
@@ -135,14 +149,21 @@ export default async function NewsDetailPage({
             </div>
           )}
 
-          <div className="mt-10 rounded-2xl glass-card p-6 sm:p-10 markdown-body">
+          <div
+            className={cn(
+              "mt-10 p-6 sm:p-10 markdown-body",
+              isEditorial
+                ? "rounded-xl bg-[#121317] border border-zinc-800"
+                : "rounded-2xl glass-card"
+            )}
+          >
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {article.content}
             </ReactMarkdown>
           </div>
 
           {otherNews.length > 0 && (
-            <section className="mt-16 pt-12 border-t border-slate-800/80">
+            <section className="mt-16 pt-12 border-t border-zinc-800/80">
               <h2 className="text-xl font-bold text-white mb-6">
                 Diğer Haberler
               </h2>
@@ -150,16 +171,33 @@ export default async function NewsDetailPage({
                 {otherNews.map((item) => (
                   <Link
                     key={item.id}
-                    href={`/haberler/${item.slug}`}
-                    className="group rounded-2xl glass-card p-4 hover:border-[#00c6ff]/50 transition-all"
+                    href={`/haberler/${item.slug}${isPreview ? `?previewTheme=${theme}` : ""}`}
+                    className={cn(
+                      "group p-4 transition-all",
+                      isEditorial
+                        ? "rounded-xl bg-[#121317] border border-zinc-800 hover:border-zinc-600"
+                        : "rounded-2xl glass-card hover:border-[#00c6ff]/50"
+                    )}
                   >
-                    <span className="text-[11px] font-mono text-[#00c6ff]">
+                    <span
+                      className={cn(
+                        "text-[11px] font-mono",
+                        isEditorial ? "text-blue-400" : "text-[#00c6ff]"
+                      )}
+                    >
                       {item.category}
                     </span>
-                    <h3 className="mt-1.5 text-sm font-bold text-white group-hover:text-[#00c6ff] transition-colors line-clamp-2">
+                    <h3
+                      className={cn(
+                        "mt-1.5 text-sm font-bold text-white transition-colors line-clamp-2",
+                        isEditorial
+                          ? "group-hover:text-blue-400"
+                          : "group-hover:text-[#00c6ff]"
+                      )}
+                    >
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-xs text-slate-400 font-mono">
+                    <p className="mt-2 text-xs text-zinc-400 font-mono">
                       {formatDateTR(item.publishedAt)}
                     </p>
                   </Link>

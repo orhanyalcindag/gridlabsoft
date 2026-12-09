@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Megaphone, X } from "lucide-react";
 import { getAnnouncementMeta } from "@/lib/utils";
+import type { SiteThemeId } from "@/lib/theme";
 
 interface BannerAnnouncement {
   id: string;
@@ -13,8 +14,10 @@ interface BannerAnnouncement {
 
 export function AnnouncementBanner({
   announcement,
+  theme = "cyber-dark",
 }: {
   announcement: BannerAnnouncement | null;
+  theme?: SiteThemeId;
 }) {
   const [dismissed, setDismissed] = useState(false);
 
@@ -33,6 +36,7 @@ export function AnnouncementBanner({
   if (!announcement || dismissed) return null;
 
   const meta = getAnnouncementMeta(announcement.type);
+  const isEditorial = theme === "engineering-craft";
 
   const handleDismiss = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -46,21 +50,43 @@ export function AnnouncementBanner({
   };
 
   return (
-    <div className="relative z-50 bg-[#080d1a] border-b border-[#00c6ff]/30">
-      <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#00c6ff]/60 to-[#00e676]/60" />
+    <div
+      className={
+        isEditorial
+          ? "relative z-50 bg-[#121317] border-b border-zinc-800"
+          : "relative z-50 bg-[#080d1a] border-b border-[#00c6ff]/30"
+      }
+    >
+      {!isEditorial && (
+        <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#00c6ff]/60 to-[#00e676]/60" />
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
         <Link
-          href="/duyurular"
-          className="flex-1 flex items-center justify-center gap-2.5 text-xs sm:text-sm text-slate-200 hover:text-white transition-colors min-w-0"
+          href={
+            isEditorial
+              ? "/duyurular?previewTheme=engineering-craft"
+              : "/duyurular"
+          }
+          className="flex-1 flex items-center justify-center gap-2.5 text-xs sm:text-sm text-zinc-200 hover:text-white transition-colors min-w-0"
         >
           <span
-            className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${meta.badgeClass}`}
+            className={
+              isEditorial
+                ? "hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-800 text-zinc-200 border border-zinc-700"
+                : `hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${meta.badgeClass}`
+            }
           >
             <Megaphone className="h-3 w-3" />
             {meta.label}
           </span>
           <span className="truncate font-medium">{announcement.title}</span>
-          <span className="inline-flex items-center gap-1 text-[#00c6ff] font-medium shrink-0">
+          <span
+            className={
+              isEditorial
+                ? "inline-flex items-center gap-1 text-blue-400 font-medium shrink-0"
+                : "inline-flex items-center gap-1 text-[#00c6ff] font-medium shrink-0"
+            }
+          >
             Detay
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
@@ -68,7 +94,7 @@ export function AnnouncementBanner({
         <button
           type="button"
           onClick={handleDismiss}
-          className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors shrink-0"
+          className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800/70 transition-colors shrink-0"
           aria-label="Duyuru bandını kapat"
         >
           <X className="h-4 w-4" />

@@ -9,6 +9,7 @@ import {
   Newspaper,
   Megaphone,
   MessageSquare,
+  Palette,
   ExternalLink,
   LogOut,
   Menu,
@@ -48,6 +49,7 @@ export function AdminSidebarShell({
       icon: MessageSquare,
       badge: unreadCount > 0 ? unreadCount : undefined,
     },
+    { label: "Temalar", href: "/admin/themes", icon: Palette },
   ];
 
   const handleLogout = async () => {

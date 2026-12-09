@@ -9,8 +9,10 @@ import {
   ArrowRight,
   MailOpen,
   Mail,
+  Palette,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { getActiveTheme, SITE_THEMES } from "@/lib/theme";
 import { formatDateTimeTR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +26,7 @@ export default async function AdminDashboardPage() {
     activeAnnouncements,
     unreadMessages,
     recentMessages,
+    activeThemeId,
   ] = await Promise.all([
     prisma.reference.count(),
     prisma.news.count({ where: { published: true } }),
@@ -38,7 +41,11 @@ export default async function AdminDashboardPage() {
       orderBy: { createdAt: "desc" },
       take: 5,
     }),
+    getActiveTheme(),
   ]);
+
+  const activeThemeMeta =
+    SITE_THEMES.find((t) => t.id === activeThemeId) ?? SITE_THEMES[0];
 
   const stats = [
     {
@@ -134,6 +141,30 @@ export default async function AdminDashboardPage() {
           );
         })}
       </div>
+
+      {/* Active Theme Quick Banner */}
+      <Link
+        href="/admin/themes"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl glass-card p-5 hover:border-[#00c6ff]/50 transition-all"
+      >
+        <div className="flex items-center gap-3.5">
+          <div className="h-10 w-10 rounded-xl bg-[#00c6ff]/15 border border-[#00c6ff]/30 flex items-center justify-center shrink-0">
+            <Palette className="h-5 w-5 text-[#00c6ff]" />
+          </div>
+          <div>
+            <p className="text-xs font-mono text-slate-400">
+              AKTİF SİTE TEMASI
+            </p>
+            <p className="text-sm font-bold text-white">
+              {activeThemeMeta.name}
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00e676]">
+          Temaları Önizle &amp; Değiştir
+          <ArrowRight className="h-4 w-4" />
+        </span>
+      </Link>
 
       {/* Recent Contact Messages */}
       <div className="rounded-2xl glass-card overflow-hidden">

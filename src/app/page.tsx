@@ -24,11 +24,13 @@ import {
   DEFAULT_NEWS,
   DEFAULT_REFERENCES,
 } from "@/lib/default-content";
+import { getActiveTheme, resolvePreviewTheme } from "@/lib/theme";
 import { PublicShell } from "@/components/PublicShell";
 import { HeroTerminalCard } from "@/components/HeroTerminalCard";
 import { ReferenceShowcase } from "@/components/ReferenceShowcase";
 import { ContactSection } from "@/components/ContactSection";
 import { SafeImage } from "@/components/SafeImage";
+import { EngineeringCraftHome } from "@/components/themes/EngineeringCraftHome";
 import { formatDateTR, getAnnouncementMeta } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -122,7 +124,15 @@ const PROCESS_STEPS = [
   },
 ];
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ previewTheme?: string }>;
+}) {
+  const params = await searchParams;
+  const activeTheme = await getActiveTheme();
+  const theme = resolvePreviewTheme(params?.previewTheme, activeTheme);
+  const isPreview = Boolean(params?.previewTheme && params.previewTheme === theme);
   const now = new Date();
 
   let references: {
@@ -185,8 +195,20 @@ export default async function HomePage() {
     }
   }
 
+  if (theme === "engineering-craft") {
+    return (
+      <PublicShell themeOverride={theme} isPreview={isPreview}>
+        <EngineeringCraftHome
+          references={references}
+          latestNews={latestNews}
+          announcements={announcements}
+        />
+      </PublicShell>
+    );
+  }
+
   return (
-    <PublicShell>
+    <PublicShell themeOverride={theme} isPreview={isPreview}>
       {/* HERO */}
       <section className="relative overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-24">
         {/* Animated Aurora Neon Glows */}

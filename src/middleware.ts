@@ -53,6 +53,7 @@ export async function middleware(request: NextRequest) {
       "/api/news",
       "/api/announcements",
       "/api/health",
+      "/api/settings/theme",
     ];
     if (
       method === "GET" &&

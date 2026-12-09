@@ -3,12 +3,14 @@
 import React, { useId } from "react";
 import Link from "next/link";
 import { useBrandOverrides } from "@/components/BrandProvider";
+import type { SiteThemeId } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
   href?: string;
   size?: "sm" | "md" | "lg";
   showText?: boolean;
+  theme?: SiteThemeId;
   className?: string;
 }
 
@@ -16,8 +18,10 @@ export function BrandLogo({
   href = "/",
   size = "md",
   showText = true,
+  theme = "cyber-dark",
   className,
 }: BrandLogoProps) {
+  const isEditorial = theme === "engineering-craft";
   const { logoPath, iconPath } = useBrandOverrides();
   const uid = useId().replace(/:/g, "");
   const gradId = `gridlab-grad-${uid}`;
@@ -84,17 +88,19 @@ export function BrandLogo({
         >
           <defs>
             <linearGradient id={gradId} x1="6" y1="32" x2="58" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00c6ff" />
-              <stop offset="55%" stopColor="#00d8b6" />
-              <stop offset="100%" stopColor="#00e676" />
+              <stop offset="0%" stopColor={isEditorial ? "#e4e4e7" : "#00c6ff"} />
+              <stop offset="55%" stopColor={isEditorial ? "#93c5fd" : "#00d8b6"} />
+              <stop offset="100%" stopColor={isEditorial ? "#3b82f6" : "#00e676"} />
             </linearGradient>
-            <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="1.6" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
+            {!isEditorial && (
+              <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="1.6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            )}
           </defs>
 
           {/* Outer Hexagon */}
@@ -102,9 +108,9 @@ export function BrandLogo({
             points="32,4 56,18 56,46 32,60 8,46 8,18"
             stroke={`url(#${gradId})`}
             strokeWidth="2"
-            fill="#0b1120"
-            fillOpacity="0.85"
-            filter={`url(#${glowId})`}
+            fill={isEditorial ? "#09090b" : "#0b1120"}
+            fillOpacity={isEditorial ? "1" : "0.85"}
+            filter={isEditorial ? undefined : `url(#${glowId})`}
           />
 
           {/* Network mesh lines & center spine */}
@@ -141,8 +147,8 @@ export function BrandLogo({
           {/* Left Code Bracket < */}
           <path
             d="M29 19L16 32L29 45L29 38.5L22.5 32L29 25.5Z"
-            fill="#0b1120"
-            stroke="#00c6ff"
+            fill={isEditorial ? "#09090b" : "#0b1120"}
+            stroke={isEditorial ? "#fafafa" : "#00c6ff"}
             strokeWidth="2.1"
             strokeLinejoin="round"
           />
@@ -150,8 +156,8 @@ export function BrandLogo({
           {/* Right Code / Lab Angle > */}
           <path
             d="M35 24H49L35 45V38L42.5 29H35Z"
-            fill="#0b1120"
-            stroke="#00e676"
+            fill={isEditorial ? "#09090b" : "#0b1120"}
+            stroke={isEditorial ? "#3b82f6" : "#00e676"}
             strokeWidth="2.1"
             strokeLinejoin="round"
           />
@@ -162,11 +168,14 @@ export function BrandLogo({
         <span className="flex flex-col leading-none">
           <span className={cn("font-bold tracking-tight", titleSizes[size])}>
             <span className="text-white">Grid</span>
-            <span className="text-brand-gradient">Lab</span>
+            <span className={isEditorial ? "text-blue-400" : "text-brand-gradient"}>
+              Lab
+            </span>
           </span>
           <span
             className={cn(
-              "mt-1 font-medium text-slate-400 uppercase",
+              "mt-1 font-medium uppercase",
+              isEditorial ? "text-zinc-500" : "text-slate-400",
               subSizes[size]
             )}
           >

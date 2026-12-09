@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { Mail, Github, Linkedin, Instagram } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import type { SiteThemeId } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -16,60 +18,73 @@ function XIcon({ className }: { className?: string }) {
   );
 }
 
-export function Footer() {
+export function Footer({ theme = "cyber-dark" }: { theme?: SiteThemeId }) {
+  const isEditorial = theme === "engineering-craft";
+
   return (
-    <footer className="relative border-t border-slate-800/90 bg-[#070b16]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#00c6ff]/50 to-transparent"
-      />
+    <footer
+      className={cn(
+        "relative border-t",
+        isEditorial
+          ? "border-zinc-800/90 bg-[#09090b]"
+          : "border-slate-800/90 bg-[#070b16]"
+      )}
+    >
+      {!isEditorial && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#00c6ff]/50 to-transparent"
+        />
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* Brand Summary */}
           <div className="md:col-span-2 space-y-4">
-            <BrandLogo href="/" size="md" />
-            <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-              GridLab Software; ölçeklenebilir SaaS platformları, yüksek hızlı
-              kurumsal web uygulamaları ve modern API mimarileri geliştiren
-              yeni nesil yazılım mühendisliği stüdyosudur.
+            <BrandLogo href="/" size="md" theme={theme} />
+            <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
+              GridLab Software; kurumlar ve işletmeler için özel web yazılımları,
+              sektörel portallar, e-ticaret çözümleri ve yüksek hızlı dijital
+              ürünler geliştiren yazılım mühendisliği ekibidir.
             </p>
             <div className="flex items-center gap-3 pt-1">
-              <a
-                href="https://instagram.com/gridlabsoft"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GridLab Instagram"
-                className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-[#00c6ff] hover:border-[#00c6ff]/40 hover:-translate-y-0.5 transition-all"
-              >
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a
-                href="https://linkedin.com/company/gridlabsoft"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GridLab LinkedIn"
-                className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-[#00c6ff] hover:border-[#00c6ff]/40 hover:-translate-y-0.5 transition-all"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href="https://x.com/gridlabsoft"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GridLab X"
-                className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-[#00e676] hover:border-[#00e676]/40 hover:-translate-y-0.5 transition-all"
-              >
-                <XIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="https://github.com/gridlabsoft"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GridLab GitHub"
-                className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-[#00e676] hover:border-[#00e676]/40 hover:-translate-y-0.5 transition-all"
-              >
-                <Github className="h-4 w-4" />
-              </a>
+              {[
+                {
+                  href: "https://instagram.com/gridlabsoft",
+                  label: "GridLab Instagram",
+                  Icon: Instagram,
+                },
+                {
+                  href: "https://linkedin.com/company/gridlabsoft",
+                  label: "GridLab LinkedIn",
+                  Icon: Linkedin,
+                },
+                {
+                  href: "https://x.com/gridlabsoft",
+                  label: "GridLab X",
+                  Icon: XIcon,
+                },
+                {
+                  href: "https://github.com/gridlabsoft",
+                  label: "GridLab GitHub",
+                  Icon: Github,
+                },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={cn(
+                    "p-2.5 rounded-xl border transition-all",
+                    isEditorial
+                      ? "bg-[#121317] border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600"
+                      : "bg-slate-900/90 border-slate-800 text-slate-400 hover:text-[#00c6ff] hover:border-[#00c6ff]/40 hover:-translate-y-0.5"
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -78,7 +93,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Hızlı Bağlantılar
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-zinc-400">
               <li>
                 <Link href="/#hizmetler" className="hover:text-white transition-colors">
                   Hizmetler
@@ -112,23 +127,31 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               İletişim
             </h3>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <ul className="space-y-3 text-sm text-zinc-400">
               <li>
                 <a
                   href="mailto:info@gridlabsoft.com"
-                  className="inline-flex items-center gap-2 text-slate-300 hover:text-[#00c6ff] transition-colors"
+                  className={cn(
+                    "inline-flex items-center gap-2 text-zinc-300 transition-colors",
+                    isEditorial ? "hover:text-white" : "hover:text-[#00c6ff]"
+                  )}
                 >
-                  <Mail className="h-4 w-4 text-[#00c6ff]" />
+                  <Mail
+                    className={cn(
+                      "h-4 w-4",
+                      isEditorial ? "text-blue-400" : "text-[#00c6ff]"
+                    )}
+                  />
                   info@gridlabsoft.com
                 </a>
               </li>
-              <li className="text-xs font-mono text-slate-500">
+              <li className="text-xs font-mono text-zinc-500">
                 @gridlabsoft • gridlabsoft.com
               </li>
               <li className="pt-2">
                 <Link
                   href="/admin"
-                  className="text-xs text-slate-500 hover:text-slate-300 transition-colors"
+                  className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
                 >
                   Yönetim Paneli
                 </Link>
@@ -137,12 +160,18 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>© {new Date().getFullYear()} GridLab Software. Tüm hakları saklıdır.</p>
-          <p className="font-mono px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800">
-            Developed by{" "}
-            <span className="font-semibold text-brand-gradient">GridLab</span>
-          </p>
+          {isEditorial ? (
+            <p className="text-zinc-400">
+              GridLab Software • Kurumsal Yazılım Mühendisliği
+            </p>
+          ) : (
+            <p className="font-mono px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800">
+              Developed by{" "}
+              <span className="font-semibold text-brand-gradient">GridLab</span>
+            </p>
+          )}
         </div>
       </div>
     </footer>
