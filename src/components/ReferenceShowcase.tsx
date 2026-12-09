@@ -58,8 +58,15 @@ export function ReferenceShowcase({
 
   return (
     <div>
-      {/* Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2 mb-8">
+      {/* Filter Tabs */}
+      <div
+        className={cn(
+          "flex flex-wrap items-center mb-8",
+          isEditorial
+            ? "gap-6 border-b border-zinc-800 pb-3"
+            : "gap-2"
+        )}
+      >
         {categories.map((cat) => {
           const active = selectedCategory === cat;
           return (
@@ -68,15 +75,20 @@ export function ReferenceShowcase({
               type="button"
               onClick={() => setSelectedCategory(cat)}
               className={cn(
-                "px-4 py-2 text-sm font-medium border transition-all",
-                isEditorial ? "rounded-lg" : "rounded-xl",
-                active
-                  ? isEditorial
-                    ? "bg-white text-zinc-950 border-white font-semibold"
-                    : "bg-gradient-to-r from-[#00c6ff] to-[#00e676] text-[#0b1120] border-transparent font-semibold shadow-neon-blue"
-                  : isEditorial
-                    ? "bg-[#121317] border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-white"
-                    : "glass-card text-slate-300 hover:border-slate-600 hover:text-white"
+                "text-sm font-medium transition-all",
+                isEditorial
+                  ? cn(
+                      "pb-3 -mb-3 border-b-2",
+                      active
+                        ? "text-white border-white font-semibold"
+                        : "text-zinc-500 border-transparent hover:text-zinc-200"
+                    )
+                  : cn(
+                      "px-4 py-2 rounded-xl border",
+                      active
+                        ? "bg-gradient-to-r from-[#00c6ff] to-[#00e676] text-[#0b1120] border-transparent font-semibold shadow-neon-blue"
+                        : "glass-card text-slate-300 hover:border-slate-600 hover:text-white"
+                    )
               )}
             >
               {cat}
@@ -131,87 +143,71 @@ export function ReferenceShowcase({
 
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    {/* Category & Featured Badges placed cleanly above title */}
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span
-                        className={cn(
-                          "px-2.5 py-0.5 rounded-md text-xs font-medium border",
-                          isEditorial
-                            ? "bg-blue-500/10 text-blue-400 border-blue-500/25"
-                            : "bg-[#00c6ff]/12 text-[#00c6ff] border-[#00c6ff]/30"
-                        )}
-                      >
+                    {isEditorial ? (
+                      <p className="text-xs text-zinc-500 mb-2">
                         {item.category}
-                      </span>
-                      {item.featured && (
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium border",
-                            isEditorial
-                              ? "bg-zinc-800 text-zinc-300 border-zinc-700"
-                              : "bg-[#00e676]/12 text-[#00e676] border-[#00e676]/30"
-                          )}
-                        >
-                          <Sparkles className="h-3 w-3" />
-                          Öne Çıkan
+                      </p>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span className="px-2.5 py-0.5 rounded-md text-xs font-medium border bg-[#00c6ff]/12 text-[#00c6ff] border-[#00c6ff]/30">
+                          {item.category}
                         </span>
-                      )}
-                    </div>
+                        {item.featured && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium border bg-[#00e676]/12 text-[#00e676] border-[#00e676]/30">
+                            <Sparkles className="h-3 w-3" />
+                            Öne Çıkan
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     <div className="flex items-start justify-between gap-3">
                       <h3
                         className={cn(
-                          "text-xl font-bold text-white transition-colors",
+                          "font-semibold text-white transition-colors",
                           isEditorial
-                            ? "group-hover:text-blue-400"
-                            : "group-hover:text-[#00c6ff]"
+                            ? "text-lg group-hover:text-zinc-300"
+                            : "text-xl font-bold group-hover:text-[#00c6ff]"
                         )}
                       >
                         {item.title}
                       </h3>
-                      <span
+                      <ArrowUpRight
                         className={cn(
-                          "h-8 w-8 rounded-lg border flex items-center justify-center shrink-0 transition-colors",
+                          "h-4 w-4 shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
                           isEditorial
-                            ? "bg-zinc-900 border-zinc-800 group-hover:border-zinc-600"
-                            : "bg-slate-900/90 border-slate-800 group-hover:border-[#00e676]/50"
+                            ? "text-zinc-500 group-hover:text-white"
+                            : "text-slate-400 group-hover:text-[#00e676]"
                         )}
-                      >
-                        <ArrowUpRight
-                          className={cn(
-                            "h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
-                            isEditorial
-                              ? "text-zinc-400 group-hover:text-white"
-                              : "text-slate-400 group-hover:text-[#00e676]"
-                          )}
-                        />
-                      </span>
+                      />
                     </div>
-                    {item.clientName && (
+                    {!isEditorial && item.clientName && (
                       <p className="mt-1 text-xs font-mono text-slate-400">
                         {item.clientName}
                       </p>
                     )}
-                    <p className="mt-3 text-sm text-slate-300 leading-relaxed line-clamp-2">
+                    <p className="mt-2.5 text-sm text-zinc-400 leading-relaxed line-clamp-2">
                       {item.shortDesc}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/70">
-                    {stack.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#090f1d] text-slate-300 border border-slate-800"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {stack.length > 4 && (
-                      <span className="px-2 py-1 rounded-md text-[11px] font-mono text-slate-400">
-                        +{stack.length - 4}
-                      </span>
-                    )}
-                  </div>
+                  {!isEditorial && (
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/70">
+                      {stack.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#090f1d] text-slate-300 border border-slate-800"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {stack.length > 4 && (
+                        <span className="px-2 py-1 rounded-md text-[11px] font-mono text-slate-400">
+                          +{stack.length - 4}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
               </article>
             );

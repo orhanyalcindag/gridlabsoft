@@ -85,9 +85,9 @@ export function Navbar({
           <Link
             href={withPreview("/#iletisim")}
             className={cn(
-              "inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold transition-all",
+              "inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold transition-all",
               isEditorial
-                ? "rounded-lg bg-white text-zinc-950 hover:bg-zinc-200"
+                ? "rounded-full bg-white text-zinc-950 hover:bg-zinc-200"
                 : "rounded-xl text-[#0b1120] bg-gradient-to-r from-[#00c6ff] to-[#00e676] hover:brightness-105 shadow-neon-blue"
             )}
           >

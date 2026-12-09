@@ -29,16 +29,16 @@ export const SITE_THEMES: ThemeDefinition[] = [
   },
   {
     id: "engineering-craft",
-    name: "Kurumsal Mühendislik (Sade & Özgün)",
-    badge: "Tema 2 • AI Algısı Yok",
+    name: "Elit Stüdyo (Sade & Kurumsal)",
+    badge: "Tema 2 • Karmaşasız Elit Tasarım",
     description:
-      "Neon ışımaları, gradyan metinleri ve şablon AI görünümünü tamamen kaldıran; mat grafit zemin, İsviçre tipografisi ve gerçek müşteri proje vitrinine odaklanan kurumsal yazılım ajansı teması.",
+      "Karmaşık kutular, etiket kalabalığı ve yapay zeka şablonu hissini tamamen kaldıran; geniş nefes alan boşluklar, net tipografi ve galeri düzeninde referans sunumuyla üst düzey kurumsal duruş sağlayan sade tema.",
     highlights: [
-      "Mat grafit zemin (#09090b), net 1px kenarlıklar ve sıfır neon/aurora efekti",
-      "Yüksek kontrastlı beyaz/kobalt CTA butonları ve sade başlık tipografisi",
-      "Hero'da terminal yerine doğrudan canlı müşteri projeleri önizleme vitrini",
+      "Karmaşasız, tek bakışta güven veren yüksek nefes alanlı Hero ve tek proje vitrini",
+      "Kutusuz, ince çizgili editoryal Hizmetler, Süreç ve Haber listeleri",
+      "Etiket kalabalığından arındırılmış galeri tipi referans kartları",
     ],
-    swatches: ["#09090b", "#121317", "#fafafa", "#3b82f6"],
+    swatches: ["#08090c", "#111318", "#ffffff", "#a1a1aa"],
   },
 ];
 

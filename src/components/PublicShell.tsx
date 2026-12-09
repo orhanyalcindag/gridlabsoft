@@ -67,18 +67,18 @@ export async function PublicShell({
     <div
       className={
         isEditorial
-          ? "min-h-screen flex flex-col bg-[#09090b] text-zinc-200 relative"
+          ? "min-h-screen flex flex-col bg-[#08090c] text-zinc-200 relative"
           : "min-h-screen flex flex-col bg-[#0b1120] bg-tech-grid relative"
       }
     >
       {isPreview && (
-        <div className="bg-blue-600 text-white text-xs py-1.5 px-4 text-center flex items-center justify-center gap-3 z-50">
+        <div className="bg-zinc-900 border-b border-zinc-800 text-zinc-200 text-xs py-1.5 px-4 text-center flex items-center justify-center gap-3 z-50">
           <span>
-            Önizleme Modu: <strong>{theme === "engineering-craft" ? "Tema 2 (Kurumsal Mühendislik)" : "Tema 1 (Koyu Teknoloji)"}</strong>
+            Önizleme Modu: <strong className="text-white">{theme === "engineering-craft" ? "Tema 2 (Elit Stüdyo)" : "Tema 1 (Koyu Teknoloji)"}</strong>
           </span>
           <Link
             href="/admin/themes"
-            className="underline font-semibold hover:text-blue-100"
+            className="underline font-medium text-white hover:text-zinc-300"
           >
             Yönetim Paneline Dön
           </Link>
