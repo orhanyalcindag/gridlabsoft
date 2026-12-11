@@ -1,34 +1,35 @@
-// GridLab Software — Veritabanı Şeması
-// Yerel SQLite için `provider = "sqlite"` ve DATABASE_URL="file:./dev.db" kullanabilirsiniz.
+// GridLab Software — Veritabanı Şeması (MySQL / MariaDB — Güzel Hosting cPanel)
+// PostgreSQL veya SQLite geçişi için provider ve @db.* alanlarını güncelleyebilirsiniz.
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.1.x", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
 model AdminUser {
   id           String   @id @default(cuid())
   email        String   @unique
-  passwordHash String
+  passwordHash String   @db.VarChar(255)
   name         String
   createdAt    DateTime @default(now())
 }
 
 model Reference {
   id         String   @id @default(cuid())
-  title      String
+  title      String   @db.VarChar(255)
   slug       String   @unique
   category   String
-  clientName String?
-  shortDesc  String
-  fullDesc   String
-  techStack  String
-  imageUrl   String?
-  liveUrl    String?
+  clientName String?  @db.VarChar(255)
+  shortDesc  String   @db.Text
+  fullDesc   String   @db.LongText
+  techStack  String   @db.Text
+  imageUrl   String?  @db.Text
+  liveUrl    String?  @db.Text
   featured   Boolean  @default(false)
   order      Int      @default(0)
   published  Boolean  @default(true)
@@ -38,12 +39,12 @@ model Reference {
 
 model News {
   id          String   @id @default(cuid())
-  title       String
+  title       String   @db.VarChar(255)
   slug        String   @unique
   category    String
-  summary     String
-  content     String
-  coverImage  String?
+  summary     String   @db.Text
+  content     String   @db.LongText
+  coverImage  String?  @db.Text
   published   Boolean  @default(true)
   publishedAt DateTime @default(now())
   createdAt   DateTime @default(now())
@@ -52,8 +53,8 @@ model News {
 
 model Announcement {
   id         String    @id @default(cuid())
-  title      String
-  content    String
+  title      String    @db.VarChar(255)
+  content    String    @db.Text
   type       String    @default("INFO") // "INFO" | "UPDATE" | "CAMPAIGN" | "URGENT"
   isPinned   Boolean   @default(false)
   showBanner Boolean   @default(false)
@@ -65,16 +66,16 @@ model Announcement {
 
 model ContactMessage {
   id        String   @id @default(cuid())
-  name      String
-  email     String
-  subject   String?
-  message   String
+  name      String   @db.VarChar(255)
+  email     String   @db.VarChar(255)
+  subject   String?  @db.VarChar(255)
+  message   String   @db.LongText
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 }
 
 model SiteSetting {
   key       String   @id
-  value     String
+  value     String   @db.Text
   updatedAt DateTime @updatedAt
 }

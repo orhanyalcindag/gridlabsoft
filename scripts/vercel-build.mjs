@@ -44,7 +44,7 @@ console.log(
 
 run("npx prisma generate", resolvedDbUrl ? { DATABASE_URL: resolvedDbUrl } : {});
 
-if (/^(postgres|postgresql|prisma\+postgres):\/\//i.test(resolvedDbUrl)) {
+if (/^(postgres|postgresql|prisma\+postgres|mysql):\/\//i.test(resolvedDbUrl)) {
   try {
     run("npx prisma db push --skip-generate", { DATABASE_URL: resolvedDbUrl });
     run("npx prisma db seed", { DATABASE_URL: resolvedDbUrl });
