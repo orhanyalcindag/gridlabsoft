@@ -14,6 +14,7 @@ export function ContactSection({
 }) {
   const { showToast } = useToast();
   const isEditorial = theme === "engineering-craft";
+  const isLuxury = theme === "luxury-atelier";
 
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -77,13 +78,17 @@ export function ContactSection({
     }
   };
 
-  const cardClass = isEditorial
-    ? "rounded-xl bg-[#121317] border border-zinc-800"
-    : "rounded-2xl glass-card";
+  const cardClass = isLuxury
+    ? "rounded-sm bg-white border border-[#C5A47E]/30"
+    : isEditorial
+      ? "rounded-xl bg-[#121317] border border-zinc-800"
+      : "rounded-2xl glass-card";
 
-  const inputClass = isEditorial
-    ? "w-full rounded-lg bg-[#09090b] border border-zinc-800 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
-    : "w-full rounded-xl bg-[#0b1120]/90 border border-slate-800 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#00c6ff] transition-colors";
+  const inputClass = isLuxury
+    ? "w-full rounded-sm bg-[#FAF6F3] border border-[#C5A47E]/35 px-4 py-2.5 text-sm text-[#141414] placeholder:text-[#5A5552]/70 focus:outline-none focus:border-[#141414] transition-colors"
+    : isEditorial
+      ? "w-full rounded-lg bg-[#09090b] border border-zinc-800 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-blue-500 transition-colors"
+      : "w-full rounded-xl bg-[#0b1120]/90 border border-slate-800 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#00c6ff] transition-colors";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -102,34 +107,54 @@ export function ContactSection({
           className={cn(
             "group cursor-pointer p-6 transition-all",
             cardClass,
-            isEditorial
-              ? "hover:border-zinc-600"
-              : "hover:border-[#00c6ff]/50"
+            isLuxury
+              ? "hover:border-[#141414]"
+              : isEditorial
+                ? "hover:border-zinc-600"
+                : "hover:border-[#00c6ff]/50"
           )}
         >
           <div className="flex items-center justify-between gap-3">
             <div
               className={cn(
-                "h-11 w-11 rounded-xl border flex items-center justify-center",
-                isEditorial
-                  ? "bg-zinc-900 border-zinc-800"
-                  : "bg-gradient-to-br from-[#00c6ff]/20 to-[#00e676]/20 border-slate-700"
+                "h-11 w-11 border flex items-center justify-center",
+                isLuxury
+                  ? "rounded-sm bg-[#FAF6F3] border-[#C5A47E]/35"
+                  : isEditorial
+                    ? "rounded-xl bg-zinc-900 border-zinc-800"
+                    : "rounded-xl bg-gradient-to-br from-[#00c6ff]/20 to-[#00e676]/20 border-slate-700"
               )}
             >
               <Mail
                 className={cn(
                   "h-5 w-5",
-                  isEditorial ? "text-blue-400" : "text-[#00c6ff]"
+                  isLuxury
+                    ? "text-[#A8865E]"
+                    : isEditorial
+                      ? "text-blue-400"
+                      : "text-[#00c6ff]"
                 )}
+                strokeWidth={1.5}
               />
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 group-hover:text-white">
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 text-xs px-2.5 py-1 border",
+                isLuxury
+                  ? "rounded-sm bg-[#FAF6F3] border-[#C5A47E]/35 text-[#5A5552] group-hover:text-[#141414]"
+                  : "font-mono rounded-lg bg-zinc-900 border-zinc-800 text-zinc-300 group-hover:text-white"
+              )}
+            >
               {copied ? (
                 <>
                   <Check
                     className={cn(
                       "h-3.5 w-3.5",
-                      isEditorial ? "text-emerald-400" : "text-[#00e676]"
+                      isLuxury
+                        ? "text-[#141414]"
+                        : isEditorial
+                          ? "text-emerald-400"
+                          : "text-[#00e676]"
                     )}
                   />
                   Kopyalandı
@@ -139,7 +164,11 @@ export function ContactSection({
                   <Copy
                     className={cn(
                       "h-3.5 w-3.5",
-                      isEditorial ? "text-blue-400" : "text-[#00c6ff]"
+                      isLuxury
+                        ? "text-[#A8865E]"
+                        : isEditorial
+                          ? "text-blue-400"
+                          : "text-[#00c6ff]"
                     )}
                   />
                   Tek Tıkla Kopyala
@@ -147,10 +176,20 @@ export function ContactSection({
               )}
             </span>
           </div>
-          <h3 className="mt-4 text-sm font-medium text-zinc-400">
+          <h3
+            className={cn(
+              "mt-4 text-xs uppercase tracking-[0.16em]",
+              isLuxury ? "text-[#A8865E]" : "font-medium text-zinc-400"
+            )}
+          >
             Doğrudan E-posta
           </h3>
-          <p className="mt-1 text-lg font-semibold text-white font-mono">
+          <p
+            className={cn(
+              "mt-1 text-lg font-semibold",
+              isLuxury ? "text-[#141414] font-serif-luxury text-xl" : "text-white font-mono"
+            )}
+          >
             info@gridlabsoft.com
           </p>
         </div>
@@ -160,31 +199,66 @@ export function ContactSection({
             <Clock
               className={cn(
                 "h-5 w-5 shrink-0 mt-0.5",
-                isEditorial ? "text-blue-400" : "text-[#00e676]"
+                isLuxury
+                  ? "text-[#A8865E]"
+                  : isEditorial
+                    ? "text-blue-400"
+                    : "text-[#00e676]"
               )}
+              strokeWidth={1.5}
             />
             <div>
-              <h4 className="text-sm font-semibold text-white">
+              <h4
+                className={cn(
+                  "text-sm font-semibold",
+                  isLuxury ? "text-[#141414]" : "text-white"
+                )}
+              >
                 Hızlı Geri Dönüş
               </h4>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <p
+                className={cn(
+                  "text-xs mt-1 leading-relaxed",
+                  isLuxury ? "text-[#5A5552]" : "text-zinc-400"
+                )}
+              >
                 Tüm proje talepleri ve teknik danışmanlık mesajlarına iş
                 günlerinde ortalama 4 saat içinde yanıt veriyoruz.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3.5 pt-3 border-t border-zinc-800/70">
+          <div
+            className={cn(
+              "flex items-start gap-3.5 pt-3 border-t",
+              isLuxury ? "border-[#C5A47E]/25" : "border-zinc-800/70"
+            )}
+          >
             <MapPin
               className={cn(
                 "h-5 w-5 shrink-0 mt-0.5",
-                isEditorial ? "text-zinc-300" : "text-[#00c6ff]"
+                isLuxury
+                  ? "text-[#A8865E]"
+                  : isEditorial
+                    ? "text-zinc-300"
+                    : "text-[#00c6ff]"
               )}
+              strokeWidth={1.5}
             />
             <div>
-              <h4 className="text-sm font-semibold text-white">
-                Uzaktan & Yerinde Çalışma
+              <h4
+                className={cn(
+                  "text-sm font-semibold",
+                  isLuxury ? "text-[#141414]" : "text-white"
+                )}
+              >
+                Uzaktan &amp; Yerinde Çalışma
               </h4>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <p
+                className={cn(
+                  "text-xs mt-1 leading-relaxed",
+                  isLuxury ? "text-[#5A5552]" : "text-zinc-400"
+                )}
+              >
                 Türkiye ve Avrupa genelindeki kurumlara uçtan uca yazılım
                 mühendisliği hizmeti sunuyoruz.
               </p>
@@ -202,7 +276,10 @@ export function ContactSection({
           <div>
             <label
               htmlFor="contact-name"
-              className="block text-xs font-medium text-zinc-300 mb-1.5"
+              className={cn(
+                "block text-xs font-medium mb-1.5",
+                isLuxury ? "text-[#141414] uppercase tracking-[0.12em]" : "text-zinc-300"
+              )}
             >
               Ad Soyad *
             </label>
@@ -219,7 +296,10 @@ export function ContactSection({
           <div>
             <label
               htmlFor="contact-email"
-              className="block text-xs font-medium text-zinc-300 mb-1.5"
+              className={cn(
+                "block text-xs font-medium mb-1.5",
+                isLuxury ? "text-[#141414] uppercase tracking-[0.12em]" : "text-zinc-300"
+              )}
             >
               E-posta Adresi *
             </label>
@@ -238,7 +318,10 @@ export function ContactSection({
         <div>
           <label
             htmlFor="contact-subject"
-            className="block text-xs font-medium text-zinc-300 mb-1.5"
+            className={cn(
+              "block text-xs font-medium mb-1.5",
+              isLuxury ? "text-[#141414] uppercase tracking-[0.12em]" : "text-zinc-300"
+            )}
           >
             Konu (Opsiyonel)
           </label>
@@ -255,7 +338,10 @@ export function ContactSection({
         <div>
           <label
             htmlFor="contact-message"
-            className="block text-xs font-medium text-zinc-300 mb-1.5"
+            className={cn(
+              "block text-xs font-medium mb-1.5",
+              isLuxury ? "text-[#141414] uppercase tracking-[0.12em]" : "text-zinc-300"
+            )}
           >
             Mesajınız *
           </label>
@@ -271,23 +357,30 @@ export function ContactSection({
         </div>
 
         {fieldError && (
-          <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2">
+          <p className="text-xs text-rose-600 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2">
             {fieldError}
           </p>
         )}
 
         <div className="flex items-center justify-between gap-4 pt-1">
-          <span className="text-xs text-zinc-500">
+          <span
+            className={cn(
+              "text-xs",
+              isLuxury ? "text-[#5A5552]" : "text-zinc-500"
+            )}
+          >
             Verileriniz gizlilik ilkelerimiz kapsamında korunur.
           </span>
           <button
             type="submit"
             disabled={loading}
             className={cn(
-              "inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold disabled:opacity-60 transition-all",
-              isEditorial
-                ? "rounded-lg bg-white text-zinc-950 hover:bg-zinc-200"
-                : "rounded-xl text-[#0b1120] bg-gradient-to-r from-[#00c6ff] to-[#00e676] hover:opacity-95 shadow-neon-blue"
+              "inline-flex items-center gap-2 px-6 py-3 font-semibold disabled:opacity-60 transition-all",
+              isLuxury
+                ? "rounded-sm bg-[#141414] text-[#FAF6F3] hover:bg-[#141414]/90 text-xs uppercase tracking-[0.18em] py-3.5"
+                : isEditorial
+                  ? "rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 text-sm"
+                  : "rounded-xl text-[#0b1120] bg-gradient-to-r from-[#00c6ff] to-[#00e676] hover:opacity-95 shadow-neon-blue text-sm"
             )}
           >
             {loading ? (

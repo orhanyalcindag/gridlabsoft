@@ -1,6 +1,9 @@
 import { prisma, resolveDatasourceUrl } from "@/lib/prisma";
 
-export type SiteThemeId = "cyber-dark" | "engineering-craft";
+export type SiteThemeId =
+  | "cyber-dark"
+  | "engineering-craft"
+  | "luxury-atelier";
 
 export const DEFAULT_THEME_ID: SiteThemeId = "cyber-dark";
 
@@ -17,9 +20,9 @@ export const SITE_THEMES: ThemeDefinition[] = [
   {
     id: "cyber-dark",
     name: "Koyu Teknoloji (Varsayılan)",
-    badge: "Tema 1 • Mevcut",
+    badge: "Tema 1 • Koyu Neon",
     description:
-      "Elektrik mavisi ve siber yeşil neon gradyanlar, tech-grid doku ve etkileşimli terminal/stüdyo penceresi içeren mevcut koyu tema.",
+      "Elektrik mavisi ve siber yeşil neon gradyanlar, tech-grid doku ve etkileşimli stüdyo/terminal penceresi içeren koyu tema.",
     highlights: [
       "Neon mavi/yeşil gradyan butonlar ve aurora efektleri",
       "Stüdyo GIF, Kod Görünümü ve Canlı Metrikler sekmeli Hero",
@@ -30,20 +33,37 @@ export const SITE_THEMES: ThemeDefinition[] = [
   {
     id: "engineering-craft",
     name: "Elit Stüdyo (Sade & Kurumsal)",
-    badge: "Tema 2 • Karmaşasız Elit Tasarım",
+    badge: "Tema 2 • Koyu Minimal",
     description:
-      "Karmaşık kutular, etiket kalabalığı ve yapay zeka şablonu hissini tamamen kaldıran; geniş nefes alan boşluklar, net tipografi ve galeri düzeninde referans sunumuyla üst düzey kurumsal duruş sağlayan sade tema.",
+      "Karmaşık kutular ve yapay zeka şablonu hissini kaldıran; geniş nefes alan boşluklar, net tipografi ve galeri düzeninde referans sunumuyla sade koyu tema.",
     highlights: [
-      "Karmaşasız, tek bakışta güven veren yüksek nefes alanlı Hero ve tek proje vitrini",
+      "Karmaşasız yüksek nefes alanlı Hero ve tek proje vitrini",
       "Kutusuz, ince çizgili editoryal Hizmetler, Süreç ve Haber listeleri",
       "Etiket kalabalığından arındırılmış galeri tipi referans kartları",
     ],
     swatches: ["#08090c", "#111318", "#ffffff", "#a1a1aa"],
   },
+  {
+    id: "luxury-atelier",
+    name: "Sessiz Lüks Atölye (D&ARS Tarzı)",
+    badge: "Tema 3 • Açık Krem & Altın",
+    description:
+      "D&ARS butik estetiğinden esinlenen; sıcak krem (#FAF6F3) zemin, ince şampanya altın (#C5A47E) çizgiler, Cormorant Garamond serif başlıklar ve ortalanmış logolu seçkin açık tema.",
+    highlights: [
+      "Sıcak krem (#FAF6F3 / #F5ECE6) ve antrasit (#141414) sessiz lüks paleti",
+      "Cormorant Garamond serif başlıklar ve ortalanmış logolu butik üst menü",
+      "Editoryal tam ekran Hero vitrini, güven şeridi ve marka hikayesi bölümü",
+    ],
+    swatches: ["#FAF6F3", "#F5ECE6", "#141414", "#C5A47E"],
+  },
 ];
 
 export function isValidThemeId(val: unknown): val is SiteThemeId {
-  return val === "cyber-dark" || val === "engineering-craft";
+  return (
+    val === "cyber-dark" ||
+    val === "engineering-craft" ||
+    val === "luxury-atelier"
+  );
 }
 
 export function resolvePreviewTheme(

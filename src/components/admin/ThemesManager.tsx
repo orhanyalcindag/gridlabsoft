@@ -9,6 +9,7 @@ import {
   Palette,
   Sparkles,
   Layers,
+  Crown,
 } from "lucide-react";
 import { useToast } from "@/components/ToastProvider";
 import type { SiteThemeId, ThemeDefinition } from "@/lib/theme";
@@ -70,10 +71,11 @@ export function ThemesManager({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
         {themes.map((t) => {
           const isActive = activeTheme === t.id;
           const isSaving = savingId === t.id;
+          const isLight = t.id === "luxury-atelier";
 
           return (
             <div
@@ -88,16 +90,26 @@ export function ThemesManager({
               <div className="space-y-5">
                 {/* Visual Mini Preview */}
                 <div
-                  className="rounded-xl border border-slate-800 overflow-hidden p-4"
+                  className={cn(
+                    "rounded-xl border overflow-hidden p-4",
+                    isLight ? "border-[#C5A47E]/40" : "border-slate-800"
+                  )}
                   style={{ backgroundColor: t.swatches[0] }}
                 >
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-1.5">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: t.swatches[2] }}
+                        style={{
+                          backgroundColor: isLight ? t.swatches[3] : t.swatches[2],
+                        }}
                       />
-                      <span className="text-[11px] font-mono text-slate-300">
+                      <span
+                        className={cn(
+                          "text-[11px] font-mono",
+                          isLight ? "text-[#141414]" : "text-slate-300"
+                        )}
+                      >
                         gridlabsoft.com
                       </span>
                     </div>
@@ -114,29 +126,67 @@ export function ThemesManager({
 
                   <div className="grid grid-cols-12 gap-3 items-center">
                     <div className="col-span-7 space-y-2">
-                      <div className="h-3 w-3/4 rounded bg-white/90" />
-                      <div className="h-2 w-full rounded bg-white/30" />
-                      <div className="h-2 w-2/3 rounded bg-white/20" />
+                      <div
+                        className={cn(
+                          "h-3 w-3/4 rounded",
+                          isLight ? "bg-[#141414]/85" : "bg-white/90"
+                        )}
+                      />
+                      <div
+                        className={cn(
+                          "h-2 w-full rounded",
+                          isLight ? "bg-[#141414]/30" : "bg-white/30"
+                        )}
+                      />
+                      <div
+                        className={cn(
+                          "h-2 w-2/3 rounded",
+                          isLight ? "bg-[#141414]/20" : "bg-white/20"
+                        )}
+                      />
                       <div className="flex gap-2 pt-1">
                         <div
                           className="h-5 w-16 rounded"
                           style={{ backgroundColor: t.swatches[2] }}
                         />
                         <div
-                          className="h-5 w-14 rounded border border-white/20"
+                          className={cn(
+                            "h-5 w-14 rounded border",
+                            isLight ? "border-[#C5A47E]/50" : "border-white/20"
+                          )}
                           style={{ backgroundColor: t.swatches[1] }}
                         />
                       </div>
                     </div>
                     <div
-                      className="col-span-5 h-20 rounded-lg border border-white/10 p-2 flex flex-col justify-between"
+                      className={cn(
+                        "col-span-5 h-20 rounded-lg border p-2 flex flex-col justify-between",
+                        isLight ? "border-[#C5A47E]/40" : "border-white/10"
+                      )}
                       style={{ backgroundColor: t.swatches[1] }}
                     >
                       <div className="flex gap-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+                        <span
+                          className={cn(
+                            "h-1.5 w-1.5 rounded-full",
+                            isLight ? "bg-[#141414]/40" : "bg-white/40"
+                          )}
+                        />
+                        <span
+                          className={cn(
+                            "h-1.5 w-1.5 rounded-full",
+                            isLight ? "bg-[#141414]/40" : "bg-white/40"
+                          )}
+                        />
                       </div>
-                      <div className="h-8 rounded bg-white/5 border border-white/10" />
+                      <div
+                        className={cn(
+                          "h-8 rounded border",
+                          isLight
+                            ? "bg-white border-[#C5A47E]/30"
+                            : "bg-white/5 border-white/10"
+                        )}
+                      />
                       <div
                         className="h-1.5 w-1/2 rounded"
                         style={{ backgroundColor: t.swatches[3] }}
@@ -162,6 +212,8 @@ export function ThemesManager({
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
                     {t.id === "cyber-dark" ? (
                       <Sparkles className="h-5 w-5 text-[#00c6ff]" />
+                    ) : t.id === "luxury-atelier" ? (
+                      <Crown className="h-5 w-5 text-[#C5A47E]" />
                     ) : (
                       <Layers className="h-5 w-5 text-blue-400" />
                     )}

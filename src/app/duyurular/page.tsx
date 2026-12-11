@@ -24,6 +24,7 @@ export default async function AnnouncementsPage({
   const theme = resolvePreviewTheme(params?.previewTheme, activeTheme);
   const isPreview = Boolean(params?.previewTheme && params.previewTheme === theme);
   const isEditorial = theme === "engineering-craft";
+  const isLuxury = theme === "luxury-atelier";
 
   const now = new Date();
   let announcements: {
@@ -58,17 +59,25 @@ export default async function AnnouncementsPage({
           <div className="mb-10">
             <span
               className={
-                isEditorial
-                  ? "text-xs font-semibold uppercase tracking-[0.16em] text-blue-400"
-                  : "text-xs font-mono uppercase tracking-widest text-[#00e676]"
+                isLuxury
+                  ? "text-[11px] uppercase tracking-[0.28em] text-[#A8865E] block"
+                  : isEditorial
+                    ? "text-xs font-semibold uppercase tracking-[0.16em] text-blue-400"
+                    : "text-xs font-mono uppercase tracking-widest text-[#00e676]"
               }
             >
-              {isEditorial ? "Resmi Bildirimler" : "// Resmi Bildirimler"}
+              {isLuxury || isEditorial ? "Resmi Bildirimler" : "// Resmi Bildirimler"}
             </span>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h1
+              className={
+                isLuxury
+                  ? "mt-2 font-serif-luxury text-3xl sm:text-5xl font-normal tracking-wide text-[#141414]"
+                  : "mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight"
+              }
+            >
               Duyurular &amp; Güncellemeler
             </h1>
-            <p className="mt-3 text-zinc-400">
+            <p className={isLuxury ? "mt-3 text-[#5A5552]" : "mt-3 text-zinc-400"}>
               Hizmetlerimiz, altyapı yükseltmelerimiz ve dönemsel
               kampanyalarımız hakkında tüm aktif duyurular.
             </p>
@@ -78,13 +87,15 @@ export default async function AnnouncementsPage({
             <div
               className={cn(
                 "p-14 text-center",
-                isEditorial
-                  ? "rounded-xl bg-[#121317] border border-zinc-800"
-                  : "rounded-2xl glass-card"
+                isLuxury
+                  ? "rounded-sm bg-white border border-[#C5A47E]/25"
+                  : isEditorial
+                    ? "rounded-xl bg-[#121317] border border-zinc-800"
+                    : "rounded-2xl glass-card"
               )}
             >
               <Megaphone className="h-10 w-10 text-zinc-500 mx-auto mb-3" />
-              <p className="text-zinc-300 font-medium">
+              <p className={isLuxury ? "text-[#5A5552] font-medium" : "text-zinc-300 font-medium"}>
                 Şu anda aktif duyuru bulunmuyor.
               </p>
             </div>
@@ -97,18 +108,22 @@ export default async function AnnouncementsPage({
                     key={ann.id}
                     className={cn(
                       "p-6 border",
-                      isEditorial
-                        ? "rounded-xl bg-[#121317] border-zinc-800"
-                        : `rounded-2xl glass-card ${ann.isPinned ? meta.borderClass : "border-slate-800/90"}`
+                      isLuxury
+                        ? "rounded-sm bg-white border-[#C5A47E]/30"
+                        : isEditorial
+                          ? "rounded-xl bg-[#121317] border-zinc-800"
+                          : `rounded-2xl glass-card ${ann.isPinned ? meta.borderClass : "border-slate-800/90"}`
                     )}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                       <div className="flex items-center gap-2.5">
                         <span
                           className={
-                            isEditorial
-                              ? "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-medium bg-zinc-800 text-zinc-200 border border-zinc-700"
-                              : `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${meta.badgeClass}`
+                            isLuxury
+                              ? "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-wider font-medium bg-[#F5ECE6] text-[#A8865E] border border-[#C5A47E]/35"
+                              : isEditorial
+                                ? "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-medium bg-zinc-800 text-zinc-200 border border-zinc-700"
+                                : `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${meta.badgeClass}`
                           }
                         >
                           <Megaphone className="h-3.5 w-3.5" />
@@ -117,9 +132,11 @@ export default async function AnnouncementsPage({
                         {ann.isPinned && (
                           <span
                             className={
-                              isEditorial
-                                ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/25"
-                                : "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#00e676]/15 text-[#00e676] border border-[#00e676]/30"
+                              isLuxury
+                                ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[11px] uppercase tracking-wider font-medium bg-[#141414] text-[#FAF6F3]"
+                                : isEditorial
+                                  ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/25"
+                                  : "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#00e676]/15 text-[#00e676] border border-[#00e676]/30"
                             }
                           >
                             <Pin className="h-3 w-3" />
@@ -128,23 +145,39 @@ export default async function AnnouncementsPage({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
+                      <div
+                        className={cn(
+                          "flex items-center gap-3 text-xs font-mono",
+                          isLuxury ? "text-[#5A5552]" : "text-zinc-400"
+                        )}
+                      >
                         <span className="inline-flex items-center gap-1.5">
                           <Calendar className="h-3.5 w-3.5" />
                           {formatDateTR(ann.createdAt)}
                         </span>
                         {ann.expiresAt && (
-                          <span className="text-zinc-500">
+                          <span className="opacity-75">
                             Bitiş: {formatDateTR(ann.expiresAt)}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <h2 className="text-xl font-bold text-white mb-2">
+                    <h2
+                      className={
+                        isLuxury
+                          ? "font-serif-luxury text-2xl font-normal text-[#141414] mb-2"
+                          : "text-xl font-bold text-white mb-2"
+                      }
+                    >
                       {ann.title}
                     </h2>
-                    <p className="text-sm sm:text-base text-zinc-300 leading-relaxed whitespace-pre-line">
+                    <p
+                      className={cn(
+                        "text-sm sm:text-base leading-relaxed whitespace-pre-line",
+                        isLuxury ? "text-[#5A5552]" : "text-zinc-300"
+                      )}
+                    >
                       {ann.content}
                     </p>
                   </article>

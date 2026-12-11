@@ -31,6 +31,7 @@ import { ReferenceShowcase } from "@/components/ReferenceShowcase";
 import { ContactSection } from "@/components/ContactSection";
 import { SafeImage } from "@/components/SafeImage";
 import { EngineeringCraftHome } from "@/components/themes/EngineeringCraftHome";
+import { LuxuryAtelierHome } from "@/components/themes/LuxuryAtelierHome";
 import { formatDateTR, getAnnouncementMeta } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -193,6 +194,18 @@ export default async function HomePage({
     } catch (err) {
       console.error("HomePage DB query error (using default content):", err);
     }
+  }
+
+  if (theme === "luxury-atelier") {
+    return (
+      <PublicShell themeOverride={theme} isPreview={isPreview}>
+        <LuxuryAtelierHome
+          references={references}
+          latestNews={latestNews}
+          announcements={announcements}
+        />
+      </PublicShell>
+    );
   }
 
   if (theme === "engineering-craft") {

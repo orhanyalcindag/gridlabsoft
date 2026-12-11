@@ -23,6 +23,7 @@ export default async function NewsListPage({
   const theme = resolvePreviewTheme(params?.previewTheme, activeTheme);
   const isPreview = Boolean(params?.previewTheme && params.previewTheme === theme);
   const isEditorial = theme === "engineering-craft";
+  const isLuxury = theme === "luxury-atelier";
 
   let news: {
     id: string;
@@ -62,17 +63,29 @@ export default async function NewsListPage({
           <div className="max-w-2xl mb-10">
             <span
               className={
-                isEditorial
-                  ? "text-xs font-semibold uppercase tracking-[0.16em] text-blue-400"
-                  : "text-xs font-mono uppercase tracking-widest text-[#00c6ff]"
+                isLuxury
+                  ? "text-[11px] uppercase tracking-[0.28em] text-[#A8865E] block"
+                  : isEditorial
+                    ? "text-xs font-semibold uppercase tracking-[0.16em] text-blue-400"
+                    : "text-xs font-mono uppercase tracking-widest text-[#00c6ff]"
               }
             >
-              {isEditorial ? "Blog & Güncellemeler" : "// GridLab Haberler & Blog"}
+              {isLuxury
+                ? "Bülten & Yazılar"
+                : isEditorial
+                  ? "Blog & Güncellemeler"
+                  : "// GridLab Haberler & Blog"}
             </span>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h1
+              className={
+                isLuxury
+                  ? "mt-2 font-serif-luxury text-3xl sm:text-5xl font-normal tracking-wide text-[#141414]"
+                  : "mt-2 text-3xl sm:text-4xl font-bold text-white tracking-tight"
+              }
+            >
               Teknoloji Yazıları ve Haberler
             </h1>
-            <p className="mt-3 text-zinc-400">
+            <p className={isLuxury ? "mt-3 text-[#5A5552]" : "mt-3 text-zinc-400"}>
               Modern web mimarisi, yazılım mühendisliği pratikleri ve GridLab
               ekosisteminden son gelişmeler.
             </p>

@@ -22,6 +22,7 @@ export function BrandLogo({
   className,
 }: BrandLogoProps) {
   const isEditorial = theme === "engineering-craft";
+  const isLuxury = theme === "luxury-atelier";
   const { logoPath, iconPath } = useBrandOverrides();
   const uid = useId().replace(/:/g, "");
   const gradId = `gridlab-grad-${uid}`;
@@ -88,11 +89,11 @@ export function BrandLogo({
         >
           <defs>
             <linearGradient id={gradId} x1="6" y1="32" x2="58" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor={isEditorial ? "#e4e4e7" : "#00c6ff"} />
-              <stop offset="55%" stopColor={isEditorial ? "#93c5fd" : "#00d8b6"} />
-              <stop offset="100%" stopColor={isEditorial ? "#3b82f6" : "#00e676"} />
+              <stop offset="0%" stopColor={isLuxury ? "#141414" : isEditorial ? "#e4e4e7" : "#00c6ff"} />
+              <stop offset="55%" stopColor={isLuxury ? "#A8865E" : isEditorial ? "#93c5fd" : "#00d8b6"} />
+              <stop offset="100%" stopColor={isLuxury ? "#C5A47E" : isEditorial ? "#3b82f6" : "#00e676"} />
             </linearGradient>
-            {!isEditorial && (
+            {!isEditorial && !isLuxury && (
               <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="1.6" result="blur" />
                 <feMerge>
@@ -108,9 +109,9 @@ export function BrandLogo({
             points="32,4 56,18 56,46 32,60 8,46 8,18"
             stroke={`url(#${gradId})`}
             strokeWidth="2"
-            fill={isEditorial ? "#09090b" : "#0b1120"}
-            fillOpacity={isEditorial ? "1" : "0.85"}
-            filter={isEditorial ? undefined : `url(#${glowId})`}
+            fill={isLuxury ? "#FAF6F3" : isEditorial ? "#09090b" : "#0b1120"}
+            fillOpacity={isEditorial || isLuxury ? "1" : "0.85"}
+            filter={isEditorial || isLuxury ? undefined : `url(#${glowId})`}
           />
 
           {/* Network mesh lines & center spine */}
@@ -147,8 +148,8 @@ export function BrandLogo({
           {/* Left Code Bracket < */}
           <path
             d="M29 19L16 32L29 45L29 38.5L22.5 32L29 25.5Z"
-            fill={isEditorial ? "#09090b" : "#0b1120"}
-            stroke={isEditorial ? "#fafafa" : "#00c6ff"}
+            fill={isLuxury ? "#FAF6F3" : isEditorial ? "#09090b" : "#0b1120"}
+            stroke={isLuxury ? "#141414" : isEditorial ? "#fafafa" : "#00c6ff"}
             strokeWidth="2.1"
             strokeLinejoin="round"
           />
@@ -156,8 +157,8 @@ export function BrandLogo({
           {/* Right Code / Lab Angle > */}
           <path
             d="M35 24H49L35 45V38L42.5 29H35Z"
-            fill={isEditorial ? "#09090b" : "#0b1120"}
-            stroke={isEditorial ? "#3b82f6" : "#00e676"}
+            fill={isLuxury ? "#FAF6F3" : isEditorial ? "#09090b" : "#0b1120"}
+            stroke={isLuxury ? "#A8865E" : isEditorial ? "#3b82f6" : "#00e676"}
             strokeWidth="2.1"
             strokeLinejoin="round"
           />
@@ -166,16 +167,37 @@ export function BrandLogo({
 
       {showText && (
         <span className="flex flex-col leading-none">
-          <span className={cn("font-bold tracking-tight", titleSizes[size])}>
-            <span className="text-white">Grid</span>
-            <span className={isEditorial ? "text-blue-400" : "text-brand-gradient"}>
+          <span
+            className={cn(
+              isLuxury
+                ? "font-serif-luxury font-semibold tracking-[0.06em]"
+                : "font-bold tracking-tight",
+              titleSizes[size]
+            )}
+          >
+            <span className={isLuxury ? "text-[#141414]" : "text-white"}>
+              Grid
+            </span>
+            <span
+              className={
+                isLuxury
+                  ? "text-[#A8865E]"
+                  : isEditorial
+                    ? "text-blue-400"
+                    : "text-brand-gradient"
+              }
+            >
               Lab
             </span>
           </span>
           <span
             className={cn(
               "mt-1 font-medium uppercase",
-              isEditorial ? "text-zinc-500" : "text-slate-400",
+              isLuxury
+                ? "text-[#5A5552]"
+                : isEditorial
+                  ? "text-zinc-500"
+                  : "text-slate-400",
               subSizes[size]
             )}
           >

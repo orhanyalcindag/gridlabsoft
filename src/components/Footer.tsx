@@ -20,6 +20,128 @@ function XIcon({ className }: { className?: string }) {
 
 export function Footer({ theme = "cyber-dark" }: { theme?: SiteThemeId }) {
   const isEditorial = theme === "engineering-craft";
+  const isLuxury = theme === "luxury-atelier";
+
+  if (isLuxury) {
+    return (
+      <footer className="bg-[#F5ECE6] border-t border-[#C5A47E]/30 text-[#141414]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div className="lg:col-span-2 space-y-5">
+              <BrandLogo href="/" size="md" theme={theme} />
+              <p className="text-xs leading-relaxed text-[#5A5552] max-w-sm">
+                Özgün arayüzlerin modern yazılım mühendisliğiyle buluştuğu butik
+                kurumsal web ve dijital ürün atölyesi.
+              </p>
+              <div className="flex items-center gap-3 pt-1">
+                {[
+                  {
+                    href: "https://instagram.com/gridlabsoft",
+                    label: "GridLab Instagram",
+                    Icon: Instagram,
+                  },
+                  {
+                    href: "https://linkedin.com/company/gridlabsoft",
+                    label: "GridLab LinkedIn",
+                    Icon: Linkedin,
+                  },
+                  {
+                    href: "https://x.com/gridlabsoft",
+                    label: "GridLab X",
+                    Icon: XIcon,
+                  },
+                  {
+                    href: "https://github.com/gridlabsoft",
+                    label: "GridLab GitHub",
+                    Icon: Github,
+                  },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="inline-flex h-9 w-9 items-center justify-center border border-[#C5A47E]/40 bg-white text-[#141414] hover:border-[#141414] transition-colors rounded-sm"
+                  >
+                    <Icon className="h-4 w-4" strokeWidth={1.5} />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-serif-luxury text-lg tracking-[0.16em] uppercase mb-5 text-[#141414]">
+                Keşfet
+              </h3>
+              <ul className="space-y-2.5 text-xs tracking-wide text-[#5A5552]">
+                <li>
+                  <Link href="/#hizmetler" className="hover:text-[#141414] transition-colors">
+                    Hizmetler
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#referanslar" className="hover:text-[#141414] transition-colors">
+                    Referanslar
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/haberler" className="hover:text-[#141414] transition-colors">
+                    Haberler &amp; Bülten
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/duyurular" className="hover:text-[#141414] transition-colors">
+                    Duyurular
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#surec" className="hover:text-[#141414] transition-colors">
+                    Çalışma Süreci
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-serif-luxury text-lg tracking-[0.16em] uppercase mb-5 text-[#141414]">
+                Atölye &amp; İletişim
+              </h3>
+              <ul className="space-y-3 text-xs text-[#5A5552]">
+                <li>
+                  <a
+                    href="mailto:info@gridlabsoft.com"
+                    className="inline-flex items-center gap-2 text-[#141414] hover:text-[#A8865E] transition-colors"
+                  >
+                    <Mail className="h-4 w-4 text-[#A8865E]" strokeWidth={1.5} />
+                    info@gridlabsoft.com
+                  </a>
+                </li>
+                <li>@gridlabsoft • gridlabsoft.com</li>
+                <li className="pt-2">
+                  <Link
+                    href="/admin"
+                    className="text-xs text-[#5A5552] hover:text-[#141414] transition-colors underline underline-offset-4"
+                  >
+                    Yönetim Paneli
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-[#C5A47E]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.12em] uppercase text-[#5A5552]">
+            <p>&copy; {new Date().getFullYear()} GridLab Software. Tüm Hakları Saklıdır.</p>
+            <div className="flex items-center gap-3">
+              <span>Kurumsal Web &amp; Yazılım Mühendisliği</span>
+              <span>&bull;</span>
+              <span className="text-[#141414] font-medium">GridLab Studio</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer

@@ -6,7 +6,7 @@ import { requireAdminSession } from "@/lib/auth";
 import { getActiveTheme, SITE_THEMES } from "@/lib/theme";
 
 const themeUpdateSchema = z.object({
-  theme: z.enum(["cyber-dark", "engineering-craft"]),
+  theme: z.enum(["cyber-dark", "engineering-craft", "luxury-atelier"]),
 });
 
 export async function GET() {

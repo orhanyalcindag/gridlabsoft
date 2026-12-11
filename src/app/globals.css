@@ -21,6 +21,59 @@ body {
   overflow-x: hidden;
 }
 
+.font-serif-luxury {
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-luxury {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* Luxury markdown override for light theme */
+.markdown-body-light h1,
+.markdown-body-light h2,
+.markdown-body-light h3 {
+  color: #141414;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+}
+
+.markdown-body-light p,
+.markdown-body-light ul,
+.markdown-body-light ol {
+  color: #3f3b38;
+}
+
+.markdown-body-light strong {
+  color: #141414;
+}
+
+.markdown-body-light a {
+  color: #a8865e;
+}
+
+.markdown-body-light blockquote {
+  border-left-color: #c5a47e;
+  background: #f5ece6;
+  color: #5a5552;
+}
+
+.markdown-body-light code {
+  background: #f5ece6;
+  border-color: rgba(197, 164, 126, 0.35);
+  color: #141414;
+}
+
+.markdown-body-light pre {
+  background: #141414;
+  border-color: rgba(197, 164, 126, 0.35);
+}
+
+.markdown-body-light pre code {
+  background: transparent;
+  color: #faf6f3;
+}
+
 /* Subtle tech-grid + dot matrix background texture */
 .bg-tech-grid {
   background-image:

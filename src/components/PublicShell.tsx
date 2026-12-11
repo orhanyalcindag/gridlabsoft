@@ -18,6 +18,7 @@ export async function PublicShell({
 }) {
   const theme = themeOverride ?? (await getActiveTheme());
   const isEditorial = theme === "engineering-craft";
+  const isLuxury = theme === "luxury-atelier";
 
   const now = new Date();
   let bannerAnnouncement: { id: string; title: string; type: string } | null =
@@ -63,22 +64,37 @@ export async function PublicShell({
       : null;
   }
 
+  const themeLabel =
+    theme === "luxury-atelier"
+      ? "Tema 3 (Sessiz Lüks Atölye)"
+      : theme === "engineering-craft"
+        ? "Tema 2 (Elit Stüdyo)"
+        : "Tema 1 (Koyu Teknoloji)";
+
   return (
     <div
       className={
-        isEditorial
-          ? "min-h-screen flex flex-col bg-[#08090c] text-zinc-200 relative"
-          : "min-h-screen flex flex-col bg-[#0b1120] bg-tech-grid relative"
+        isLuxury
+          ? "min-h-screen flex flex-col bg-[#FAF6F3] text-[#141414] font-sans-luxury relative"
+          : isEditorial
+            ? "min-h-screen flex flex-col bg-[#08090c] text-zinc-200 relative"
+            : "min-h-screen flex flex-col bg-[#0b1120] bg-tech-grid relative"
       }
     >
       {isPreview && (
-        <div className="bg-zinc-900 border-b border-zinc-800 text-zinc-200 text-xs py-1.5 px-4 text-center flex items-center justify-center gap-3 z-50">
+        <div
+          className={
+            isLuxury
+              ? "bg-[#F5ECE6] border-b border-[#C5A47E]/40 text-[#141414] text-xs py-1.5 px-4 text-center flex items-center justify-center gap-3 z-50"
+              : "bg-zinc-900 border-b border-zinc-800 text-zinc-200 text-xs py-1.5 px-4 text-center flex items-center justify-center gap-3 z-50"
+          }
+        >
           <span>
-            Önizleme Modu: <strong className="text-white">{theme === "engineering-craft" ? "Tema 2 (Elit Stüdyo)" : "Tema 1 (Koyu Teknoloji)"}</strong>
+            Önizleme Modu: <strong>{themeLabel}</strong>
           </span>
           <Link
             href="/admin/themes"
-            className="underline font-medium text-white hover:text-zinc-300"
+            className="underline font-semibold hover:opacity-80"
           >
             Yönetim Paneline Dön
           </Link>
