@@ -123,51 +123,79 @@ export function LuxuryAtelierHome({
 
   return (
     <div className="bg-[#FAF6F3] text-[#141414]">
-      {/* 1. Editorial Hero Banner (D&ARS inspired) */}
-      <section className="relative min-h-[560px] lg:h-[76vh] lg:max-h-[820px] w-full overflow-hidden bg-[#141414]">
-        {heroProject?.imageUrl && (
-          <img
-            src={heroProject.imageUrl}
-            alt={heroProject.title}
-            className="h-full w-full object-cover object-top opacity-75"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/60 to-[#141414]/25" />
-
-        <div className="absolute inset-0 flex items-end">
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20">
-            <div className="max-w-2xl text-[#FAF6F3] space-y-5">
+      {/* 1. Editorial Hero Banner (D&ARS inspired, clean & uncluttered) */}
+      <section className="bg-[#EFE3DC]/70 border-b border-[#C5A47E]/30 py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-3">
                 <span className="h-px w-8 bg-[#C5A47E]" />
-                <span className="text-[11px] uppercase tracking-[0.3em] text-[#C5A47E]">
+                <span className="text-[11px] uppercase tracking-[0.28em] text-[#A8865E]">
                   GridLab Software — Yazılım Atölyesi
                 </span>
               </div>
 
-              <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-normal tracking-wide leading-[1.1]">
+              <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-normal tracking-wide leading-[1.08] text-[#141414]">
                 Sessiz Gücün Mühendislik İmzası
               </h1>
 
-              <p className="text-sm sm:text-base text-[#F5ECE6]/90 max-w-xl leading-relaxed font-light">
+              <p className="text-sm sm:text-base text-[#5A5552] max-w-xl leading-relaxed">
                 Kurumlar ve seçkin markalar için zamansız web platformları, özel
                 yazılımlar ve yüksek hızlı dijital deneyimler tasarlıyoruz.
               </p>
 
-              <div className="pt-3 flex flex-wrap gap-3">
+              <div className="pt-2 flex flex-wrap gap-3">
                 <a
                   href="#referanslar"
-                  className="inline-flex items-center gap-3 bg-[#FAF6F3] text-[#141414] px-8 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-[#C5A47E] hover:text-white transition-colors rounded-sm"
+                  className="inline-flex items-center gap-3 bg-[#141414] text-[#FAF6F3] px-8 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-[#A8865E] transition-colors rounded-sm"
                 >
                   Projeleri Keşfet
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#iletisim"
-                  className="inline-flex items-center gap-2 border border-[#FAF6F3]/70 text-[#FAF6F3] px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:bg-white/10 transition-colors rounded-sm"
+                  className="inline-flex items-center gap-2 border border-[#141414]/30 bg-white/60 text-[#141414] px-7 py-3.5 text-xs uppercase tracking-[0.22em] hover:border-[#141414] hover:bg-white transition-colors rounded-sm"
                 >
                   Proje Görüşmesi
                 </a>
               </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              {heroProject && (
+                <div className="bg-white border border-[#C5A47E]/35 p-2.5 sm:p-3 rounded-sm shadow-sm">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#F5ECE6]">
+                    <SafeImage
+                      src={heroProject.imageUrl}
+                      alt={heroProject.title}
+                      fallbackLabel={heroProject.title}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="px-2 pt-3 pb-1 flex items-center justify-between gap-3 text-xs">
+                    <div className="flex items-center gap-2 text-[#5A5552] truncate">
+                      <span className="font-serif-luxury text-base text-[#141414] truncate">
+                        {heroProject.title}
+                      </span>
+                      <span className="text-[#C5A47E]">•</span>
+                      <span className="text-[11px] uppercase tracking-[0.14em] shrink-0">
+                        {heroProject.category}
+                      </span>
+                    </div>
+                    {heroProject.liveUrl && (
+                      <a
+                        href={heroProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-[#A8865E] hover:text-[#141414] shrink-0"
+                      >
+                        İncele
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
