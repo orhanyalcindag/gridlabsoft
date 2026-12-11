@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  --font-inter: "Inter";
+  --font-jetbrains-mono: "JetBrains Mono";
+  --font-serif: "Cormorant Garamond";
+  --font-jakarta: "Plus Jakarta Sans";
   --bg-primary: #0b1120;
   --bg-surface: #111827;
   --brand-blue: #00c6ff;
